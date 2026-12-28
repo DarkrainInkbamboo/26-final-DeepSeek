@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2747">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>物理化学 II · 期末模拟考 B / C</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#eaf5ff;background:#081a2e}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:radial-gradient(ellipse at 85% 5%,#17628a 0,transparent 45%),linear-gradient(160deg,#081a2e,#0c2b45 55%,#0d3a4d);padding:clamp(18px,4vw,48px) clamp(16px,4vw,48px) 40px}
+.wrap{max-width:980px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font-weight:650;font-size:1rem;letter-spacing:.01em;color:#cfeaf7}
+.logo{width:38px;height:38px;flex:none}
+h1{font-family:Georgia,"Times New Roman","Noto Serif SC",serif;font-weight:400;font-size:clamp(2rem,7vw,3.7rem);line-height:1.1;margin:30px 0 8px;letter-spacing:-.02em}
+.sub{color:#b7d8e8;font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.6;margin:0}
+.rule{height:1px;background:linear-gradient(90deg,#7de4db,transparent);margin:26px 0;opacity:.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
+.card{display:flex;flex-direction:column;background:rgba(255,255,255,.075);border:1px solid rgba(160,230,245,.28);border-radius:18px;padding:24px;backdrop-filter:blur(8px);text-decoration:none;color:inherit;transition:transform .15s,background .15s,border-color .15s}
+.card:hover{background:rgba(255,255,255,.12);border-color:#8cf0e0;transform:translateY(-2px)}
+.badge{display:inline-flex;align-self:flex-start;align-items:center;font-size:.78rem;font-weight:700;letter-spacing:.13em;color:#8ff0de;border:1px solid rgba(143,240,222,.45);border-radius:999px;padding:5px 10px}
+.card h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.9rem;margin:18px 0 5px}
+.card .zh{font-size:1.05rem;color:#d6ebf5;margin:0 0 14px}
+.card .meta{color:#a9cfe0;font-size:.95rem;line-height:1.6;margin:0 0 22px;flex:1}
+.go{display:block;text-align:center;background:#93eddd;color:#0c3541;font-weight:750;border-radius:11px;padding:14px 16px;font-size:1.02rem}
+.card:hover .go{background:#b6ffee}
+.note{margin-top:26px;padding:18px 20px;border:1px solid rgba(255,255,255,.15);border-radius:14px;background:rgba(4,20,36,.45);font-size:.92rem;line-height:1.75;color:#c6dce8}
+.note strong{color:#fff}
+.count{font-variant-numeric:tabular-nums;color:#93eddd;font-weight:700}
+footer{margin-top:20px;color:#7fa8bb;font-size:.82rem;line-height:1.6}
+.expired{display:none;text-align:center;padding:80px 18px}
+.expired h2{font-family:Georgia,serif;font-weight:400;font-size:2rem;margin:0 0 12px}
+@media(max-width:520px){body{padding-top:20px}.card{padding:21px}.card h2{font-size:1.72rem}.go{padding:15px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#10395b"/><circle cx="20" cy="20" r="11" stroke="#89f0df" stroke-width="1.6"/><path d="M7 24 Q13 18 20 21 T33 19" stroke="#89f0df" stroke-width="1.5"/><circle cx="28" cy="12" r="4.5" fill="#fff"/></svg>
+    <span>Physical Chemistry II · 期末冲刺</span>
+  </div>
+  <h1>物理化学 II<br>期末模拟考 B / C</h1>
+  <p class="sub">Surface Phenomena &amp; Colloids · 表面现象与胶体<br>150 分钟 / 40 题 / 100 分 · 手机、平板、电脑均可使用</p>
+  <div class="rule"></div>
+  <main id="live">
+    <div class="grid">
+      <a class="card" href="mock-b/index.html">
+        <span class="badge">MOCK B</span>
+        <h2>期末模拟卷 B</h2>
+        <p class="zh">模拟卷 B · 中英对照解析</p>
+        <p class="meta">20 单选 + 10 填空 + 6 简答 + 4 综合<br>自动评分、自评、薄弱点诊断</p>
+        <span class="go">开始 Mock B →</span>
+      </a>
+      <a class="card" href="mock-c/index.html">
+        <span class="badge">MOCK C</span>
+        <h2>期末模拟卷 C</h2>
+        <p class="zh">模拟卷 C · 中英对照解析</p>
+        <p class="meta">20 单选 + 10 填空 + 6 简答 + 4 综合<br>全新 40 题，补齐 Mock B 未覆盖考点</p>
+        <span class="go">开始 Mock C →</span>
+      </a>
+    </div>
+    <div class="note">
+      <strong>自动销毁说明：</strong>本站所有页面将在 <strong>2027 年 1 月 16 日 00:00（北京时间）</strong>自动停止服务并销毁，届时无法再访问或作答。剩余时间：<span class="count" id="countdown">计算中…</span>
+      <br>答案只保存在当前浏览器本地；每题作答记录互不混用（Mock B 与 Mock C 分开保存）。
+    </div>
+    <footer>仅供个人备考练习使用。交卷后才会显示参考答案与解析；请独立完成后再查看。</footer>
+  </main>
+  <section class="expired" id="expired">
+    <h2>This site has expired.</h2>
+    <p>本站已于 2027-01-16 00:00（北京时间）自动停止服务并销毁。</p>
+  </section>
+</div>
+<script>
+(function(){
+  var EXPIRES_AT = Date.parse('2027-01-16T00:00:00+08:00');
+  function pad(n){return String(n).padStart(2,'0')}
+  function tick(){
+    var left = EXPIRES_AT - Date.now();
+    if(left <= 0){
+      try{Object.keys(localStorage).filter(function(k){return k.indexOf('pc2.mock')===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+      document.getElementById('live').style.display='none';
+      document.getElementById('expired').style.display='block';
+      document.title='Site expired · 已销毁';
+      return;
+    }
+    var s=Math.floor(left/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
+    var el=document.getElementById('countdown');
+    if(el) el.textContent=d+' 天 '+pad(h)+' 时 '+pad(m)+' 分 '+pad(sec)+' 秒';
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>

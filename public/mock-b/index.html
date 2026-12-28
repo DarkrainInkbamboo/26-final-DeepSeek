@@ -1,0 +1,507 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#0e2747">
+ <title>Physical Chemistry II · Final Mock B</title>
+ <style>
+*{box-sizing:border-box} :root{font-family:"Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:#162d46;background:#f2f6fa;--muted:#51677e;--line:#d4e0ea;--blue:#155b99;--navy:#102f50;--teal:#096e66;--edge:clamp(16px,4vw,60px);font-synthesis:none}
+body{margin:0}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:white;border:1px solid #bccfe0;border-radius:9px;min-height:42px;padding:10px 17px;font-size:.9375rem;font-weight:600;transition:background .12s,color .12s,border-color .12s}
+button:hover{background:#f0f6fc;border-color:#6890ae}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.choice:has(:focus-visible){outline:3px solid #3091ca;outline-offset:3px}
+.primary{color:white;background:var(--blue);border-color:var(--blue)}.primary:hover{background:#0d446d}
+.plain{border-color:transparent;background:transparent;color:var(--blue);padding-left:8px;padding-right:8px}
+.frame{width:min(1180px,100% - var(--edge)*2);margin-inline:auto}
+.mast{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:4}
+.bar,.brand,.actions,.heroFoot,.row,.qtop,.progressTop,.move,.navTop,.record,.strip>div:first-child,.fill,.markRow,.exNav{display:flex;align-items:center;gap:14px}
+.bar,.move,.progressTop,.navTop,.exNav,.markRow,.strip>div:first-child{justify-content:space-between}
+.bar{min-height:72px;padding-block:10px}.brand{font-weight:650;letter-spacing:-.02em;font-size:1.1rem;gap:11px}.brand i{font-style:normal;font-size:.875rem;color:var(--muted);font-weight:500;letter-spacing:0;border-left:1px solid var(--line);padding-left:12px}
+.logo{width:38px;flex:none}.saved,.fine,.instruction{font-size:.90625rem;color:var(--muted);line-height:1.55}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman","Microsoft YaHei",serif;letter-spacing:-.025em}
+.landing{padding-block:30px 56px}.hero{background:radial-gradient(ellipse at 80% 62%,#114e77,transparent 54%),linear-gradient(105deg,#0c2441,#103855);border-radius:18px;overflow:hidden;position:relative;color:#fff;isolation:isolate}
+.art{position:absolute;right:1%;top:50%;width:46%;height:auto;transform:translateY(-50%);z-index:-1;mask-image:linear-gradient(to right,transparent,#000 18%,#000 93%,transparent)}
+.cover{padding:clamp(30px,3.8vw,54px);padding-right:0;max-width:64%}
+.overline,.eyebrow{font-weight:700;font-size:.8125rem;letter-spacing:.15em;color:#9ce9df}
+.cover h1{font-weight:normal;line-height:1.08;font-size:clamp(2.55rem,5.1vw,4.45rem);margin:16px 0 5px}.subtitle{font-size:1.22rem;color:#cde4f1;letter-spacing:.045em}
+.course{font-size:1.07rem;line-height:1.56;color:#f1f7fc;margin:23px 0}.course span{color:#cde4f1;font-size:1rem}
+.heroFoot{gap:22px;flex-wrap:wrap}.heroFoot span{font-size:.95rem;font-weight:500;color:#e4f4ff}
+.start{background:#93eddd;color:#103b47;min-height:50px;padding-inline:28px;border:0;font-size:1rem;font-weight:700}.start:hover{background:#b6ffee}
+.intro{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;margin-block:22px}
+.intro section,#records,article,aside,.reportbody{background:white;border:1px solid #dce5ee;border-radius:15px;box-shadow:0 3px 8px #172f4c04}
+.intro section,#records,.reportbody{padding:clamp(22px,2.35vw,36px)}h2{font-size:1.65rem;font-weight:normal}h2 span{font-size:1rem;color:var(--muted);letter-spacing:.02em;margin-left:8px}
+.pair{margin-top:17px}.pair p{line-height:1.5}.pair p[lang]{margin-top:4px;color:var(--muted);line-height:1.6}
+.planrow{display:grid;grid-template-columns:minmax(0,1fr) 80px 59px 40px;gap:8px;align-items:center;min-height:66px;border-bottom:1px solid #e4ebf1}
+.planrow>div{display:flex;gap:14px;align-items:center;line-height:1.35;font-weight:600}.planrow b{font:normal 1.38rem Georgia;color:var(--blue)}.planrow small{display:block;color:var(--muted);font-size:.875rem;font-weight:400}
+.planrow span{text-align:right;font-variant-numeric:tabular-nums}.planhead{min-height:43px;font-size:.875rem;color:var(--muted);margin-top:9px}.planhead span:first-child{text-align:left}.total{font-weight:700;min-height:52px;border:none}
+.record{margin-top:18px;flex-wrap:wrap}.record>div{flex:auto}#records .fine{margin-top:8px}
+#notice{background:#ffedce;color:#803e00;padding:12px;text-align:center}
+#time{font-family:ui-monospace,Consolas,monospace;font-size:1.22rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}#time.late,.attention{color:#c44012}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:28px;padding-block:30px 54px}
+.examMain{min-width:0}.progressTop{color:#45627b;font-size:.9rem;line-height:1.4;margin-bottom:11px;font-weight:650}.progressTop>span:first-child{text-transform:uppercase;letter-spacing:.075em;font-size:.83rem;color:#1a557f}
+.track{height:5px;background:#d9e6ef;border-radius:4px;margin-bottom:19px}.track div{background:#148a84;height:100%;border-radius:4px;transition:width .2s}
+aside{align-self:start;position:sticky;top:92px;padding:20px 21px 24px;max-height:calc(100vh - 110px);overflow-y:auto}.navTop{font-size:1rem}.navTop span,.navtitle{color:var(--muted);font-size:.9rem}.navtitle{margin-bottom:8px;font-weight:600}.navblock{margin-top:18px}.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.num{display:block;position:relative;padding:0;min-height:33px;border-radius:7px;font-variant-numeric:tabular-nums;font-size:.875rem;border:1px solid #cedbe6;font-weight:550}
+.num.here{outline:2px solid var(--blue);outline-offset:1px;color:#114378;font-weight:800}.legend{margin-top:18px;display:flex;flex-wrap:wrap;gap:9px 14px;font-size:.8125rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid transparent}
+.num.complete,.num.right,.legend .right:before,.legend .complete:before{background:#d7f4eb;color:#095d51;border-color:#97d5c2}
+.num.partial,.legend .partial:before{background:#ffeace;color:#8d520f;border-color:#ebc290}
+.num.pending,.legend .pending:before{background:#e6edff;color:#2e4f9c;border-color:#a8bce6}
+.num.wrong,.legend .wrong:before{color:#9e3826;background:#ffebe6;border-color:#f2b7ad}
+.num.flagged:after,.legend .flagged:before{content:'';width:9px;height:9px;background:#b74b19;border-radius:2px}.num.flagged:after{position:absolute;right:-2px;top:-3px;border:1px solid white}
+.num:hover{filter:brightness(.94)}.exNav{display:none}
+article{padding:clamp(24px,3vw,42px)}.qtop{gap:12px;flex-wrap:wrap}.qtop h1,.report h1{font-size:2rem;line-height:1.16;font-weight:normal}
+.qtop>span{font-size:.92rem;color:var(--muted)}.flag{margin-left:auto;font-size:.875rem;color:#5c4b3e;background:white;border:1px solid #d8dfe4;padding:7px 11px;min-height:36px}.flag.on{border-color:#e2ac63;background:#fff2db;color:#824100}
+.instruction{margin-top:9px;padding-bottom:18px;border-bottom:1px solid #e2e9f0}.stem{font-family:Georgia,"Times New Roman",serif;font-size:1.32rem;line-height:1.55;margin-top:24px;color:#101f32}
+.part{margin-top:23px}.part+.part{border-top:1px solid var(--line);padding-top:23px}.task{display:flex;gap:10px;line-height:1.6;margin-bottom:13px;font-size:1.04rem}.task em{font-style:normal;color:var(--blue);font-weight:650;white-space:nowrap}
+.choices{display:grid;gap:11px}.choice{display:flex;align-items:baseline;gap:14px;cursor:pointer;padding:15px 18px;border:1px solid #cedce6;border-radius:10px;line-height:1.52;background:white}.choice:hover{border-color:#5093c5}.choice b{color:#437099}.choice span{flex:1}
+.choice.picked{background:#edf6ff;border-color:#2673ad;box-shadow:inset 0 0 0 1px #2673ad}.choice input{accent-color:var(--blue);margin:0;width:16px;height:16px;align-self:center}.choice.correct{background:#ecfaf4;border-color:#37a087;box-shadow:none}.choice.bad{background:#fff4f0;border-color:#cd715b;box-shadow:none}.choice:has(:disabled){cursor:default}.clear{text-align:right;margin-top:5px}
+.fill{flex-wrap:wrap;margin-bottom:9px}.fill input,textarea{background:#fcfdff;border:1px solid #b4c8da;padding:14px 16px;line-height:1.55;border-radius:9px;min-width:0;font-size:1rem;width:100%}.fill input{max-width:375px}textarea{display:block;resize:vertical}
+.move{margin-top:19px}.tablewrap{overflow-x:auto;margin-top:23px}table{width:100%;border-collapse:collapse;font-size:.965rem;font-variant-numeric:tabular-nums}th,td{padding:12px 10px;text-align:center;border:1px solid #d6e2eb;white-space:nowrap}th{background:#f0f6fa;text-align:left}
+dialog{border:none;border-radius:16px;padding:28px;width:min(505px,94vw);max-height:90dvh;box-shadow:0 24px 80px #10264242;color:inherit}dialog::backdrop{background:#04192f80}dialog p{line-height:1.55;margin-top:14px}dialog .row{margin-block:20px 0}dialog .row:first-child{margin:0 0 8px;justify-content:flex-end}
+.report{max-width:990px;padding-block:32px 70px}.report h1{font-size:2.5rem;margin-block:18px}
+.reportTop{display:flex;gap:35px;align-items:center;border-radius:15px;background:#103253;color:white;padding:26px 34px;margin-bottom:20px}.reportTop>div:first-child{min-width:180px}.reportTop strong{display:block;font-size:3.2rem;line-height:1.2;margin-top:5px}.reportTop small{font-size:1.5rem;color:#cee2f2;font-weight:400}.reportTop p{margin-top:6px;color:#e0ecf6;line-height:1.5}
+.row{flex-wrap:wrap;gap:10px;margin-top:20px}.reportbody{margin:22px 0 14px}.strip>div:first-child span{font-size:.91rem;color:var(--muted)}.strip+.strip{margin-top:23px}
+.reviewgrid{margin-top:10px;display:grid;grid-template-columns:repeat(10,1fr);gap:8px}.reviewgrid button{min-height:38px}
+.verbatim,.dual{overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.68}.response,.solution{border-radius:11px;padding:18px;margin-top:16px}.response{background:#f3f6fa}.solution{background:#eff9f6;border:1px solid #c9e7df}.solution h3{color:var(--teal);font-size:1rem;margin-bottom:8px}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:12px}.dual>div+div{border-left:1px solid #bbdcd4;padding-left:18px}
+.markRow{font-size:.9rem;color:var(--muted);margin-top:15px}.markRow select{border:1px solid #bacbdb;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1L7 7L13 1' fill='none' stroke='%23245175' stroke-width='2'/%3E%3C/svg%3E") right 10px center no-repeat;border-radius:7px;padding:9px 34px 9px 10px;color:var(--navy);appearance:none}.ref{margin-top:23px}
+@media(max-width:1000px){.frame{--edge:22px}.workspace{grid-template-columns:minmax(0,1fr) 254px;gap:15px}aside{padding:16px 13px}.num{min-height:33px}.dual{grid-template-columns:1fr;gap:14px}.dual>div+div{border-left:0;border-top:1px solid #bbdcd4;padding:14px 0 0}.planrow{grid-template-columns:minmax(0,1fr) 74px 50px 36px;gap:4px}.planrow>div{gap:9px}.heroFoot{gap:12px}.intro section{padding:20px}}
+@media(max-width:810px){.intro{grid-template-columns:1fr}.workspace{display:block;padding-top:22px}.exNav{display:flex;color:var(--muted);font-size:.9rem;margin-bottom:6px}.track{margin:0}.exNav button{padding-left:0}.navblock .numbers{grid-template-columns:repeat(5,1fr)}aside{display:none}.saved,.brand i{display:none}.reviewgrid{grid-template-columns:repeat(5,1fr)}.cover{max-width:74%}.art{right:-5%}.reportTop{gap:15px;flex-wrap:wrap}.reportTop>div:first-child{min-width:135px}.reportTop strong{font-size:2.5rem}.heroFoot span{font-size:.88rem}}
+@media(max-width:600px){.frame{--edge:13px}.landing{padding:14px 0}.bar,.actions{gap:8px}.logo{width:31px}.brand{font-size:.935rem;gap:7px}.brand span{max-width:90px;line-height:1.17}.bar{min-height:61px}.bar button{padding:9px 10px;font-size:.87rem}.cover{padding:28px 20px 24px;max-width:100%}.art{width:260px;top:107px;right:-88px;opacity:.62}.overline{font-size:.74rem;letter-spacing:.12em}.cover h1{font-size:2.55rem;max-width:75%;text-wrap:balance}.subtitle{font-size:1rem;letter-spacing:0}.course{font-size:1rem;margin:22px 0}.heroFoot{display:grid}.heroFoot span{text-align:center}.intro{margin:14px 0;gap:14px}.intro section,#records{padding:19px 15px}.planrow{font-size:.92rem;grid-template-columns:minmax(0,1fr) 64px 45px 30px;gap:4px}.planhead{font-size:.78rem}.planrow b{font-size:1.1rem}.planrow>div{gap:7px}h2{font-size:1.44rem}h2 span{font-size:.91rem}.qtop h1{font-size:1.54rem}.qtop{gap:8px}.qtop>span{font-size:.8rem}.flag{font-size:.81rem;padding:6px 7px}.move{gap:5px}.move button{font-size:.85rem;padding:10px 9px}.progressTop,.progressTop>span:first-child{font-size:.77rem;letter-spacing:0;gap:5px}.progressTop span:last-child{white-space:nowrap}.choice{padding:12px;gap:10px}.choice input{width:13px;height:13px}.reportTop{padding:20px}.strip>div:first-child{flex-wrap:wrap;gap:5px}.reportbody{padding:16px}.response,.solution{padding:12px}article{padding:18px 14px}.stem{font-size:1.18rem;margin-top:16px}.task{font-size:1rem}.markRow{flex-wrap:wrap;gap:7px}#time{font-size:1.03rem}.reviewgrid{gap:6px}.num{min-height:36px}dialog{padding:18px}.row{gap:8px}.part{margin-top:16px}}
+@media(max-width:370px){.logo{display:none}.cover h1{font-size:2.1rem}.planrow{font-size:.82rem}.planhead{font-size:.75rem}.art{right:-118px}.move button{font-size:.78rem;padding:10px 6px}}
+
+</style>
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315365e'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%2385e6ea' stroke-width='2'/%3E%3Ccircle cx='24' cy='10' r='4' fill='white'/%3E%3C/svg%3E">
+</head>
+<body>
+ <div id="notice" role="status" hidden></div>
+ <main id="root"></main>
+ <dialog id="confirm"><div id="dialogbody"></div></dialog>
+ <noscript>This exam needs JavaScript to record your work and run the timer.</noscript>
+ <script>
+'use strict';
+const sections = [
+ {key:"A",title:"Single choice",zh:"单项选择",time:25,tip:"Choose the single best answer."},
+ {key:"B",title:"Fill in the blanks",zh:"填空",time:20,tip:"Complete each statement. For numerical blanks, use the units shown."},
+ {key:"C",title:"Short answers",zh:"简答",time:40,tip:"Define the terms precisely. Give a reason whenever an explanation is requested."},
+ {key:"D",title:"Integrated problems",zh:"综合",time:65,tip:"Show your reasoning, calculations and units. Keep unrounded values until the final step."}
+];
+const paper=[];
+function add(s,ref,stem,parts,extra={}) {
+ paper.push({n:paper.length+1,s,ref,stem,parts,marks:parts.reduce((v,p)=>v+p.m,0),...extra});
+}
+function mc(ref,stem,opts,key,en,zh,topic){
+ add(0,ref,stem,[{m:1,t:"",en,zh}],{opts:opts.split("|"),key,topic});
+}
+function blank(ref,stem,key,unit,en,zh,tol=0,topic){
+ add(1,ref,stem,[{m:2,t:"",en,zh}],{key,unit,tol,topic});
+}
+const part=(m,t,en,zh)=>({m,t,en,zh});
+function short(ref,stem,en,zh,topic){add(2,ref,stem,[part(4,"",en,zh)],{topic});}
+function problem(ref,stem,parts,table,topic){add(3,ref,stem,parts,{table,topic});}
+
+mc("8 · 7–9","A solid cube of side 2.0 cm is subdivided into cubes of side 2.0 μm without loss of material. By what factor does the total surface area increase?","1.0 × 10⁴|1.0 × 10⁶|1.0 × 10⁸|1.0 × 10¹²","A","The total surface-area ratio is L/l = (2.0 × 10⁻² m)/(2.0 × 10⁻⁶ m) = 1.0 × 10⁴. Equivalently, N = (L/l)³ = 1.0 × 10¹² cubes, each with area l², so total area is multiplied by 10⁴.","总面积之比为 L/l = (2.0 × 10⁻² m)/(2.0 × 10⁻⁶ m) = 1.0 × 10⁴。也可写成 N = (L/l)³ = 1.0 × 10¹² 个小立方体，每个面积为 l²，总面积放大 10⁴ 倍。","Specific surface area and dispersion");
+mc("8 · 10–15","The surface tension of a liquid at 298 K is 62.0 mN m⁻¹. What is the minimum reversible work required to increase its surface area by 25.0 cm² at constant temperature and pressure?","1.55 × 10⁻³ J|1.55 × 10⁻⁴ J|3.10 × 10⁻⁴ J|6.20 × 10⁻⁵ J","B","ΔA = 25.0 cm² = 2.50 × 10⁻³ m² and σ = 0.0620 N m⁻¹. W′ = σΔA = (0.0620)(2.50 × 10⁻³) = 1.55 × 10⁻⁴ J.","ΔA = 25.0 cm² = 2.50 × 10⁻³ m²，σ = 0.0620 N m⁻¹。W′ = σΔA = 0.0620 × 2.50 × 10⁻³ = 1.55 × 10⁻⁴ J。","Surface work and surface free energy");
+mc("8 · 19–22","A thin-walled soap bubble in air has radius 2.00 cm. The surface tension of the soap solution is 25.0 mN m⁻¹. What is the excess pressure inside the bubble relative to the outside air?","0.50 Pa|1.25 Pa|2.50 Pa|5.00 Pa","D","A soap bubble has two gas–liquid interfaces, so Δp = 4σ/r = 4(0.0250)/(0.0200) = 5.00 Pa. A liquid droplet with one interface would give only 2.50 Pa.","肥皂泡有内外两个气液界面，Δp = 4σ/r = 4 × 0.0250 / 0.0200 = 5.00 Pa。单个界面的液滴只有 2.50 Pa。","Young–Laplace equation and soap bubbles");
+mc("8 · 26–29","At 298 K a water droplet has radius 20.0 nm. Given 2σM/(ρRT) = 1.05 × 10⁻⁹ m, what is the ratio of the equilibrium vapour pressure over the droplet to that over a flat water surface, p_r*/p*?","0.900|0.949|1.00|1.054","D","ln(p_r*/p*) = [2σM/(ρRT)]/r = (1.05 × 10⁻⁹)/(20.0 × 10⁻⁹) = 0.0525. Hence p_r*/p* = e^0.0525 = 1.054. The convex droplet has a higher vapour pressure than the flat surface.","ln(p_r*/p*) = [2σM/(ρRT)]/r = 1.05 × 10⁻⁹ / (20.0 × 10⁻⁹) = 0.0525，所以 p_r*/p* = e^0.0525 = 1.054。凸液面的小液滴蒸气压高于平面液体。","Kelvin equation");
+mc("8 · 35–44","Very pure water can be heated above 100 °C at 1 atm without boiling. Which is the best explanation?","The vapour pressure of water becomes zero above 100 °C.|Tiny vapour bubbles require a very large internal pressure because of the Laplace pressure at their curved surface, so nucleation is difficult.|Heating destroys the surface tension before boiling can begin.|Dissolved air is the only possible nucleation site, so removing it lowers the boiling point.","B","A tiny vapour bubble has a very small radius, so Δp = 2σ/r is huge. The liquid must be superheated until its vapour pressure exceeds p_atm + ρgh + 2σ/r before such a bubble can grow. Without pre-existing nuclei the liquid becomes superheated and may bump.","小气泡半径很小，附加压力 Δp = 2σ/r 很大。必须过热到水的蒸气压超过 p_atm + ρgh + 2σ/r，小气泡才能长大。缺少现成气核时液体形成过热液体，可能暴沸。","Metastable states and nucleation");
+mc("8 · 45–48","At 293 K the surface tensions are γ(water–air) = 72.75 mN m⁻¹, γ(n-hexane–air) = 18.4 mN m⁻¹, and γ(n-hexane–water) = 51.1 mN m⁻¹. What is the initial spreading coefficient of n-hexane on water?","−3.3 mN m⁻¹; no spontaneous complete spreading|+3.3 mN m⁻¹; spontaneous complete spreading|+3.3 mN m⁻¹; no spontaneous complete spreading|+38.9 mN m⁻¹; spontaneous complete spreading","B","S = γ(water–air) − [γ(n-hexane–air) + γ(n-hexane–water)] = 72.75 − (18.4 + 51.1) = +3.25 ≈ +3.3 mN m⁻¹. S > 0 means spreading decreases the interfacial free energy, so complete spreading is spontaneous.","S = γ(水-气) − [γ(正己烷-气) + γ(正己烷-水)] = 72.75 − (18.4 + 51.1) = +3.25 ≈ +3.3 mN m⁻¹。S > 0 表示铺展降低界面自由能，可自发完全铺展。","Spreading coefficient");
+mc("8 · 23–24, 49–53","A liquid on a particular solid has an equilibrium contact angle of 120°, measured through the liquid. Which statement is correct?","The liquid completely wets the solid because the angle is greater than 0°.|The liquid wets the solid, and it rises in a narrow capillary made of the same material with a concave meniscus.|The liquid does not wet the solid; in a narrow capillary of the same material it is depressed and has a convex meniscus.|The liquid does not wet the solid, but its meniscus in a capillary is concave because θ > 90°.","C","θ > 90° means non-wetting. The meniscus is convex and h = 2σ cosθ/(ρgR) is negative, so the liquid is depressed in a capillary. A concave meniscus and capillary rise occur for θ < 90°.","θ > 90° 为不润湿，弯月面凸起，h = 2σ cosθ/(ρgR) < 0，毛细液面下降。凹液面和毛细上升对应 θ < 90°。","Contact angle and capillary action");
+mc("8 · 64–76","For an aqueous sodium dodecyl sulfate solution, surface tension decreases with concentration and becomes nearly constant above about 8 mmol L⁻¹. Which interpretation is most reasonable?","Below 8 mmol L⁻¹ no surfactant is present at the surface.|At about 8 mmol L⁻¹ the solution becomes a single-phase true molecular solution with no aggregates.|The critical micelle concentration is about 8 mmol L⁻¹; above it added surfactant mainly forms micelles and the surface is already nearly saturated.|Above 8 mmol L⁻¹ the surfactant precipitates completely from water.","C","The break near 8 mmol L⁻¹ is the CMC. Below it surfactant accumulates at the surface and lowers σ. Above the CMC the surface is nearly saturated and additional surfactant mainly forms micelles in the bulk.","8 mmol L⁻¹ 附近的转折就是 CMC。低于 CMC 时活性剂在表面定向排列、降低表面张力；达到 CMC 后表面接近饱和，继续加入主要形成胶束。","Surfactants, micelles and CMC");
+mc("8 · 77–78","A non-ionic surfactant has a Griffin HLB value of 15. Which application is it best suited for?","W/O emulsifier|O/W emulsifier|Antifoaming agent only|Oil-soluble lubricant with no emulsifying action","B","Griffin HLB = 20 × mass fraction of hydrophilic part. HLB 12–18 is the range for O/W emulsifiers, whereas 2–6 is used for W/O emulsifiers and 8–10 for wetting agents.","Griffin HLB = 20 × 亲水部分质量分数。HLB 12～18 适合作 O/W 型乳化剂；2～6 作 W/O 型乳化剂；8～10 作润湿剂。","HLB and surfactant applications");
+mc("8 · 97–101","Which set of observations is most characteristic of chemisorption rather than physisorption?","Low heat of adsorption, non-specific attraction, and ready desorption at low temperature.|Attraction by van der Waals forces and formation of multilayers on any surface.|Formation of a monolayer, high heat of adsorption comparable to a chemical reaction, and strong selectivity for particular sites.|Absorption of gas into the entire bulk of the adsorbent rather than onto its surface.","C","Chemisorption involves chemical-bond forces, is selective, forms a monolayer and has a high adsorption heat (roughly 40 kJ mol⁻¹ or more). Van der Waals attraction, low heat, lack of selectivity and multilayer formation characterise physisorption. D describes absorption.","化学吸附靠化学键力，有选择性，形成单分子层，吸附热高（约 40 kJ mol⁻¹ 以上）。范德华力、吸附热低、无选择性、可多分子层属于物理吸附。D 描述的是吸收。","Physisorption versus chemisorption");
+mc("9 · 11–13","Which statement best describes a typical lyophobic sol such as an AgI sol?","It is a homogeneous, single-phase solution in which solute molecules dissolve in the solvent.|It is thermodynamically stable and reform spontaneously after evaporation and addition of pure water.|It is thermodynamically unstable but can be kinetically stable for a long time; it is generally irreversible.|It is always a coarse dispersion whose particles all exceed 1000 nm.","C","A lyophobic sol is a multiphase system with a large interfacial area and high interfacial free energy, so it is thermodynamically unstable. Brownian motion and electrostatic repulsion can give kinetic stability. Once evaporated/coagulated it cannot simply be re-formed by adding water, so it is irreversible.","疏液溶胶是多相体系，比表面大、界面自由能高，热力学不稳定；布朗运动和静电排斥可带来动力学稳定性。蒸干或聚沉后仅加水不能自动恢复，一般不可逆。","Classification and basic properties of sols");
+mc("9 · 14–18","A silver iodide sol is prepared with excess KI as the stabilizing electrolyte. Which ion is the potential-determining ion, and what is the sign of the charge on the colloidal particles?","Ag⁺; positive|K⁺; positive|I⁻; negative|NO₃⁻; negative","C","With excess KI, the AgI nucleus preferentially adsorbs I⁻ ions from solution. The colloidal particle therefore carries a negative charge; K⁺ ions act as counterions.","KI 过量时，AgI 胶核优先吸附溶液中的 I⁻，胶粒带负电；K⁺ 是反离子。","Colloidal particle structure and charge of AgI sol");
+mc("9 · 19–32","Which preparation is an example of preparing a sol by a condensation method?","Grinding a solid in a colloid mill.|Redispersing a fresh precipitate with a suitable electrolyte (peptisation).|Dropping an acetone solution of sulfur into hot water so that sulfur particles form as acetone is removed.|Dispersing a metal by an electric arc.","C","Solvent exchange is a physical condensation method: sulfur is molecularly dissolved in acetone, and when the solution meets hot water the solvent changes and sulfur condenses into colloidal particles. Grinding, peptisation and arc methods are dispersion methods.","更换溶剂法属物理凝聚法：硫溶于丙酮成分子分散，滴入热水后溶剂条件改变，硫凝聚成胶粒。研磨、胶溶、电弧都属于分散法。","Preparation of sols");
+mc("9 · 41–48","A spherical colloidal particle diffuses in a liquid at fixed temperature. If the liquid viscosity is doubled and the particle radius is halved, what happens to its diffusion coefficient D?","It is unchanged.|It is halved.|It is doubled.|It falls to one quarter of its original value.","A","For Stokes–Einstein diffusion, D = kBT/(6πηr) ∝ 1/(ηr). Doubling η multiplies D by 1/2; halving r multiplies it by 2. The two changes cancel, so D is unchanged.","Stokes–Einstein 式 D = kBT/(6πηr) ∝ 1/(ηr)。η 加倍使 D 变为 1/2，r 减半使 D 变为 2 倍，两者抵消，D 不变。","Brownian motion and diffusion coefficient");
+mc("9 · 51–52","Two solid spheres of the same material settle in the same liquid under Stokes flow. Their radii are r and 3r. What is the ratio of their terminal settling speeds, v(3r)/v(r)?","3|9|27|81","B","At terminal velocity the buoyant-weight driving force balances viscous drag: (4/3)πr³(ρ − ρ₀)g = 6πηrv, so v = 2r²(ρ − ρ₀)g/(9η) ∝ r². The speed ratio is (3r/r)² = 9.","匀速沉降时重力与浮力之差等于阻力：(4/3)πr³(ρ−ρ₀)g = 6πηrv，故 v = 2r²(ρ−ρ₀)g/(9η) ∝ r²，速率比为 3² = 9。","Sedimentation and Stokes law");
+mc("9 · 56–65","What is actually observed when a very dilute sol is examined in an ultramicroscope?","A direct magnified image of the true shape and size of each colloidal particle.|Only a uniform colour with no discrete spots.|Bright scattered-light spots, one per particle, from which the number of particles can be counted.|Individual ions and solvent molecules moving between the electrodes.","C","An ultramicroscope works in dark-field conditions and detects the light scattered by each particle. One sees bright spots (scattering centres), not a resolved image of the particle itself; counting gives particle number, and shape/size cannot be read directly.","超显微镜采用暗视野，观察的是每个胶粒发出的散射光点，并不是胶粒本身的放大像；可以计数，但不能直接看出粒子的真实形状和大小。","Ultramicroscope and light scattering");
+mc("9 · 66–73","Which pair of electrokinetic phenomena is driven by an externally applied electric field that causes motion?","Electrophoresis and electro-osmosis|Electrophoresis and streaming potential|Electro-osmosis and sedimentation potential|Streaming potential and sedimentation potential","A","An applied electric field drives charged particles in electrophoresis and the liquid medium in electro-osmosis, so these are field-driven motion. Streaming potential and sedimentation potential are the reverse: motion of liquid or settling particles generates a potential.","外加电场驱动带电胶粒定向移动是电泳，驱动液体介质定向移动是电渗，二者都是“电→动”。流动电势和沉降电势则是“动→电”。","Classification of electrokinetic phenomena");
+mc("9 · 74–85","A negatively charged lyophobic sol is treated with a large amount of an inert simple electrolyte such as NaCl. Which change most directly explains the resulting coagulation?","Brownian motion ceases completely before any particle collision can occur.|The particles become neutral molecules and dissolve.|The diffuse double layer is compressed, ζ potential decreases, and the electrostatic repulsion barrier is lowered.|The sign of the charge on every particle immediately becomes positive and the particles repel.","C","Added inert electrolyte raises ionic strength and compresses the diffuse double layer. The magnitude of the ζ potential decreases, lowering the repulsive energy barrier so that van der Waals attraction dominates on collision and coagulation occurs.","加入惰性电解质提高离子强度，压缩扩散双电层，ζ 电位绝对值下降，排斥能垒降低，碰撞时范德华吸引占优，发生聚沉。","Electrical double layer, zeta potential and stability");
+mc("9 · 81–86","A negatively charged As₂S₃ sol is coagulated by salts of the same concentration. According to the Schulze–Hardy rule, which cation is expected to be most effective?","K⁺|Na⁺|Ca²⁺|Al³⁺","D","For a negative sol the counterions are cations. Coagulating power is mainly governed by the counterion valence and increases approximately as |z|⁶. Al³⁺ has the highest charge (z = 3) and is therefore the most effective.","负溶胶的反离子是阳离子。聚沉能力主要取决于反离子价数，近似按 |z|⁶ 增大。Al³⁺ 价数最高（z=3），聚沉能力最强。","Schulze–Hardy rule and coagulating power");
+mc("8 · 84–88 / 9 · 93–95","An emulsion can be diluted freely with water. A water-soluble dye colours the continuous phase, while an oil-soluble dye colours only isolated droplets. Which description is correct?","W/O, with oil as the continuous phase|O/W, with oil as the internal phase|O/W, with water as the internal phase|W/O, with water as the continuous phase","B","The emulsion mixes freely with water, so water is the continuous (external) phase. The oil-soluble dye colours only isolated droplets, so oil is the dispersed (internal) phase. Oil dispersed in water is O/W.","乳状液能用水自由稀释，说明水是连续相（外相）；油溶性染料只染孤立液滴，说明油是分散相（内相）。油分散在水中即 O/W。","Emulsion types and tests");
+
+blank("8 · 10–15","At 293 K the surface tension of ethanol is 22.8 mN m⁻¹. When its area is increased reversibly by 1.00 m² at constant temperature and pressure, the surface work is 22.8 mJ. Therefore its surface free energy is ____ mJ m⁻².",22.8,"mJ m⁻²","22.8 mJ m⁻². Surface tension is numerically equal to the surface free energy of a simple liquid, and 1 mN m⁻¹ = 1 mJ m⁻² because 1 J = 1 N m.","22.8 mJ m⁻²。简单液体的表面张力与表面自由能数值相等；由 1 J = 1 N m 可知 1 mN m⁻¹ = 1 mJ m⁻²。",0.1,"Surface tension and surface free energy");
+blank("8 · 26–29","At 298 K a water droplet has radius 20.0 nm. Take 2σM/(ρRT) = 1.05 × 10⁻⁹ m. The ratio of its equilibrium vapour pressure to that of a flat surface, p_r*/p*, is approximately ____ (to four significant figures).",1.054,"","ln(p_r*/p*) = (1.05 × 10⁻⁹)/(20.0 × 10⁻⁹) = 0.0525, so p_r*/p* = e^0.0525 = 1.054. The convex droplet has the higher vapour pressure.","ln(p_r*/p*) = 1.05 × 10⁻⁹ / (20.0 × 10⁻⁹) = 0.0525，所以 p_r*/p* = e^0.0525 = 1.054。凸液面的小液滴蒸气压更高。",0.006,"Kelvin equation");
+blank("8 · 23–24","Water at 298 K has σ = 72.0 mN m⁻¹ and density ρ = 1.00 × 10³ kg m⁻³. It rises in a capillary of radius 0.200 mm for which the contact angle is 60.0°. Use g = 9.80 m s⁻². The equilibrium rise height is ____ cm.",3.67,"cm","h = 2σ cosθ/(ρgR) = 2(0.0720)(cos 60.0°)/[(1.00 × 10³)(9.80)(0.200 × 10⁻³)] = 0.0367 m = 3.67 cm.","h = 2σ cosθ/(ρgR) = 2 × 0.0720 × cos60.0° / (1.00 × 10³ × 9.80 × 0.200 × 10⁻³) = 0.0367 m = 3.67 cm。",0.04,"Capillary rise and contact angle");
+blank("8 · 54–59","At 298 K a dilute non-ionic solute has concentration c = 4.00 mol m⁻³ and (∂σ/∂c)_T = −5.00 × 10⁻³ N m⁻¹ per mol m⁻³. Use R = 8.314 J mol⁻¹ K⁻¹. The surface excess is Γ = ____ × 10⁻⁶ mol m⁻².",8.07,"× 10⁻⁶ mol m⁻²","Γ = −(c/RT)(∂σ/∂c) = −(4.00)(−5.00 × 10⁻³)/[(8.314)(298)] = +8.07 × 10⁻⁶ mol m⁻². The negative slope means positive adsorption.","Γ = −(c/RT)(∂σ/∂c) = −4.00 × (−5.00 × 10⁻³)/(8.314 × 298) = +8.07 × 10⁻⁶ mol m⁻²。斜率为负表示正吸附。",0.06,"Gibbs adsorption isotherm");
+blank("8 · 77–78","A non-ionic surfactant has molar mass 1500 g mol⁻¹; its hydrophilic part contributes 600 g mol⁻¹. Its Griffin HLB value is ____.",8.0,"","HLB = 20 × (mass of hydrophilic part / total mass) = 20 × 600/1500 = 8.0. HLB 8–10 is typical of wetting agents.","HLB = 20 × 亲水部分质量分数 = 20 × 600/1500 = 8.0。HLB 8～10 通常作润湿剂。",0.05,"HLB of non-ionic surfactants");
+blank("8 · 117–120","In the BET theory of multilayer adsorption, V_m is the volume of adsorbate required to cover the whole surface with a complete ____.",["monolayer", "monomolecular layer", "single layer", "single monolayer", "monolayer capacity", "单分子层", "单层", "单分子层吸附"],"","monolayer. V_m is the monolayer capacity; BET then treats additional adsorbed layers with a heat close to the heat of condensation.","monolayer（单分子层）。V_m 是铺满单分子层的体积，即单层饱和吸附量；BET 再把后续多层吸附近似按凝聚热处理。",0,"BET multilayer adsorption");
+blank("9 · 41–48","In the Stokes–Einstein regime at fixed temperature and viscosity, doubling the radius of a spherical colloidal particle changes its diffusion coefficient to ____ times its original value.",0.5,"times","D = kBT/(6πηr). At fixed T and η, D ∝ 1/r, so doubling r halves D: D_new/D_old = 0.500.","D = kBT/(6πηr)。T 和 η 不变时 D ∝ 1/r，半径加倍则 D 减半，为原来的 0.500 倍。",0.02,"Stokes–Einstein diffusion coefficient");
+blank("9 · 59–62","A dilute sol is studied in the Rayleigh regime at fixed wavelength and fixed particle number concentration. If the particle radius is doubled, the scattered intensity becomes ____ times its original value.",64,"times","At fixed particle number concentration, I ∝ νV² ∝ r⁶. Therefore I_new/I_old = 2⁶ = 64. At fixed mass concentration the scaling would instead be r³.","粒子数浓度固定时，I ∝ νV² ∝ r⁶，故 I_new/I_old = 2⁶ = 64。若固定质量浓度，则应按 r³ 变化。",0.5,"Rayleigh scattering intensity");
+blank("9 · 74–79","The electric potential at the slipping plane of a moving colloidal particle relative to the bulk liquid is called the ____ potential.",["zeta", "ζ", "electrokinetic", "electrokinetic potential", "zeta potential", "ζ potential", "电动电势", "电动电位", "ζ电势", "ζ电位", "动电电势", "动电电位"],"","zeta (ζ) potential, also called the electrokinetic potential. It is the potential at the slipping (shear) plane relative to the bulk liquid and is smaller in magnitude than the thermodynamic surface potential φ₀.","zeta（ζ）potential，即电动电势/ζ 电势。它是滑动面（剪切面）相对溶液本体的电位差，数值上小于固体表面的热力学电势 φ₀。",0,"Electrical double layer and zeta potential");
+blank("9 · 81–85","According to the idealised Schulze–Hardy rule, a trivalent counterion has ____ times the coagulating power of a monovalent counterion.",729,"times","Coagulating power scales as |z|⁶. For z = 3 versus z = 1, the factor is 3⁶ = 729. Coagulation values scale inversely as |z|⁻⁶.","聚沉能力近似与反离子价数的六次方成正比。三价对一价为 3⁶ = 729 倍；聚沉值则近似与 |z|⁻⁶ 成正比。",1,"Schulze–Hardy rule");
+
+short("8 · 10–16","Distinguish surface tension, surface free energy and surface work. Give the thermodynamic definition of surface free energy (state the conditions) and explain why N m⁻¹ and J m⁻² are equivalent units.","1. Surface tension (σ) is the tangential force per unit length acting along a surface, perpendicular to a line drawn in the surface; its unit is N m⁻¹.\n2. Surface free energy is the reversible increase in Gibbs energy per unit area at constant temperature, pressure and composition: σ = (∂G/∂A)_{T,p,n}; its unit is J m⁻².\n3. Surface work is the reversible non-expansion work required to increase the surface area: δW′ = σ dA, or W′ = σΔA when σ is constant.\n4. For a simple liquid the numerical values are equal because 1 J = 1 N m, so J m⁻² = N m⁻¹; surface free energy is energy per area, while surface tension is force per length.","1. 表面张力 σ 是沿液面、垂直于边界线并与表面相切的单位长度拉力，单位 N m⁻¹。\n2. 表面自由能是恒温、恒压、恒组成下可逆增加单位表面积时 Gibbs 自由能的增量：σ = (∂G/∂A)_{T,p,n}，单位 J m⁻²。\n3. 表面功是恒温恒压恒组成下可逆增加表面积所需的非膨胀功：δW′ = σdA；σ 为常数时 W′ = σΔA。\n4. 对简单液面两者数值相等，因为 1 J = 1 N m，故 J m⁻² = N m⁻¹；但表面自由能是单位面积的能量，表面张力是单位长度的力。","Surface tension, surface free energy and surface work");
+short("8 · 23–24, 49–53","Explain why water rises in a clean glass capillary while mercury is depressed in a glass capillary. In your answer refer to wetting, contact angle, meniscus shape and the sign of the capillary height.","1. Water wets clean glass because adhesion between water and the polar glass is strong relative to water–water cohesion, giving θ < 90°. Mercury does not wet glass because its cohesive forces are strong, giving θ > 90°.\n2. The water meniscus is concave (higher at the wall than at the centre). The Laplace pressure just below it is lower than outside by 2σ cosθ/R, so water is drawn up until hydrostatic pressure balances the pressure difference.\n3. The mercury meniscus is convex. The pressure below it is higher than the external pressure, so the liquid is pushed down (capillary depression).\n4. Quantitatively h = 2σ cosθ/(ρgR): θ < 90° gives cosθ > 0 and h > 0; θ > 90° gives cosθ < 0 and h < 0; θ = 90° gives h = 0.","1. 水能润湿洁净玻璃：水与极性玻璃的附着力相对水分子间内聚力较强，θ < 90°；汞的内聚力很强，不润湿玻璃，θ > 90°。\n2. 水的弯月面为凹液面（边缘高、中间低），液面下压力比外部小 2σ cosθ/R，水被吸上升至与静水压平衡。\n3. 汞的弯月面为凸液面，液面下压力比外部大，液柱被压低，发生毛细下降。\n4. 定量式 h = 2σ cosθ/(ρgR)：θ < 90° 时 cosθ > 0、h > 0；θ > 90° 时 cosθ < 0、h < 0；θ = 90° 时 h = 0。","Wetting, contact angle and menisci");
+short("8 · 72–76, 83–88","Define critical micelle concentration (CMC). State how micelles form and give at least two measurable properties that change slope near the CMC. Distinguish micellar solubilisation from emulsification.","1. The CMC is the minimum surfactant concentration at which micelles begin to form in the bulk solution at a given temperature; above it, micelles coexist with monomers and their number increases with concentration.\n2. A micelle is a self-assembled aggregate of amphiphilic surfactant molecules: hydrophobic tails point inward and hydrophilic heads face the aqueous phase.\n3. Near the CMC many concentration–property plots show breaks: the fall in surface tension slows and becomes nearly constant, and osmotic pressure, conductivity/molar conductivity or detergency change slope; the surface is already saturated.\n4. Solubilisation increases the apparent solubility of a sparingly soluble drug by incorporating it into micelles, giving a transparent, thermodynamically stable solution. Emulsification disperses a separate oil phase into droplets stabilised by an interfacial film, giving a multiphase, turbid emulsion.","1. CMC 是一定温度下表面活性剂在体相中开始形成胶束的最低浓度；超过 CMC 后胶束与单体共存，胶束数量随浓度增大。\n2. 胶束是两亲性表面活性剂分子自组装形成的聚集体：疏水尾朝内，亲水头朝外面对水相。\n3. 在 CMC 附近许多性质–浓度曲线出现转折：表面张力下降变缓并趋于恒定，渗透压、电导率/摩尔电导率、去污能力等也改变斜率；此时表面吸附已饱和。\n4. 增溶是难溶药物分配进入胶束，提高表观溶解度，形成透明、热力学稳定的溶液；乳化是不互溶油相以液滴分散，靠界面膜稳定，形成多相、混浊的乳状液。","Micelles, CMC and solubilisation");
+short("9 · 79–92 / 8 · 84–88","Explain how an inert electrolyte causes coagulation of a lyophobic sol and why the coagulating power depends strongly on the charge of the counterion. Use the coagulation of soy protein in tofu making as an example.","1. An inert electrolyte increases ionic strength and compresses the diffuse double layer. The ζ potential decreases, so the electrostatic repulsion barrier between particles is lowered; on collision van der Waals attraction dominates and the particles aggregate.\n2. Coagulating power is mainly controlled by the valence z of the counterion. The Schulze–Hardy rule gives coagulating power ∝ |z|⁶ and coagulation value ∝ |z|⁻⁶, so higher-valent counterions are far more effective.\n3. In tofu making, heating denatures soy protein and exposes hydrophobic groups; adding a coagulant such as Ca²⁺/Mg²⁺ salts (brine) or acid screens or neutralises the negative charges on the protein colloid.\n4. With ζ lowered, protein particles aggregate irreversibly into a three-dimensional network that traps water, forming the tofu gel.","1. 惰性电解质提高离子强度、压缩扩散双电层，使 ζ 电位下降，胶粒间静电排斥能垒降低；碰撞时范德华吸引占优，颗粒聚集。\n2. 聚沉能力主要由反离子价数 z 决定。Schulze–Hardy 规则给出聚沉能力 ∝ |z|⁶、聚沉值 ∝ |z|⁻⁶，价数越高越有效。\n3. 制豆腐时加热使大豆蛋白变性、暴露疏水基团；加入 Ca²⁺/Mg²⁺ 盐（卤水）或酸，屏蔽、中和蛋白质胶粒表面的负电荷。\n4. ζ 电位下降后，蛋白质颗粒不可逆地聚集形成三维网络并包住水，凝固成豆腐凝胶。","Coagulation, Schulze–Hardy rule and tofu");
+short("9 · 66–73","Define the following terms: (a) electrophoresis, (b) electro-osmosis, (c) streaming potential, (d) sedimentation potential. State which of them are driven by an applied electric field.","(a) Electrophoresis: the movement of charged colloidal particles or macromolecules toward the oppositely charged electrode under an applied electric field.\n(b) Electro-osmosis: the movement of the liquid medium through a fixed charged porous membrane or capillary under an applied electric field.\n(c) Streaming potential: the potential difference produced when a liquid is forced by pressure or gravity to flow through a charged porous membrane or capillary.\n(d) Sedimentation potential: the potential difference generated when charged dispersed particles settle under gravity.\nOnly electrophoresis and electro-osmosis are driven by an applied electric field; streaming and sedimentation potentials are generated by motion.","(a) 电泳：带电胶粒或大分子在外加电场下向带相反电荷的电极定向移动。\n(b) 电渗：外加电场下，液体介质通过固定的带电多孔膜或毛细管作定向移动。\n(c) 流动电势：液体在压力或重力作用下流经带电多孔膜或毛细管时两端产生的电势差。\n(d) 沉降电势：带电分散相粒子在重力场中沉降时产生的电势差。\n只有电泳和电渗由外加电场驱动；流动电势和沉降电势是运动产生的。","Electrokinetic phenomena");
+short("9 · 9.3 / 作业-溶胶","What is Donnan equilibrium (Donnan effect)? Explain why it gives an additional osmotic pressure, and state two ways to reduce its interference in measuring the osmotic pressure of a charged macromolecule.","1. Donnan equilibrium arises when a semipermeable membrane retains one charged species (for example a protein or polyelectrolyte ion) while small ions can pass through.\n2. The diffusible ions become unequally distributed between the two compartments to satisfy electrochemical equilibrium and electroneutrality on each side; a Donnan membrane potential is established.\n3. The extra unequal distribution of small ions raises the total particle concentration on the macromolecule side, producing an additional osmotic pressure above the ideal macromolecular contribution.\n4. The effect can be reduced by adding a sufficient concentration of a small neutral electrolyte (high ionic strength screens the fixed charges) and/or by adjusting the pH to the isoelectric point so that the macromolecule carries no net charge; dialysis to equilibrium against the same electrolyte before measurement also helps.","1. Donnan 平衡发生在半透膜截留一种带电大离子（如蛋白质或聚电解质离子）而允许小离子自由通过时。\n2. 可扩散小离子在膜两侧不均匀分布，以满足两侧电化学势相等和各自电中性，从而建立 Donnan 膜电位。\n3. 小离子的额外不均匀分布使大分子一侧的总粒子浓度升高，产生超出理想大分子贡献的额外渗透压。\n4. 可加入足量小分子中性电解质提高离子强度、屏蔽固定电荷，或把 pH 调至等电点使大分子净电荷为零；测量前对同一电解质溶液渗析平衡也有帮助。","Donnan equilibrium");
+
+problem("8 · 26–29, 34, 52–53","At 298 K water (σ = 71.97 mN m⁻¹, ρ = 997 kg m⁻³, M = 0.018015 kg mol⁻¹) is in equilibrium with its vapour inside cylindrical pores of a silica gel. Use R = 8.314 J mol⁻¹ K⁻¹ and treat the pores as capillaries. For water in a pore, the Kelvin equation is ln(p_r*/p*) = 2σM/(ρRT r).",[
+ part(2,"State the sign of r for the concave water meniscus and explain whether its equilibrium vapour pressure is higher or lower than that over a flat surface at the same temperature.",
+ "r is taken as negative for a concave liquid meniscus. Therefore ln(p_r*/p*) < 0 and p_r* < p*: the equilibrium vapour pressure over the concave meniscus is lower than that over a flat surface. [1 for negative sign, 1 for lower with reason]",
+ "凹液面的 r 取负值，所以 ln(p_r*/p*) < 0，p_r* < p*：凹液面上的平衡蒸气压低于同温度下平面液体的蒸气压。[符号 1 分，大小及理由 1 分]"),
+ part(3,"Assume complete wetting (θ = 0°) in pores of radius 5.0 nm. Calculate r (with sign) and the relative vapour pressure p_r*/p* at which capillary condensation begins at 298 K.",
+ "θ = 0° gives r = −R_pore = −5.0 × 10⁻⁹ m. The constant is 2σM/(ρRT) = [2(0.07197)(0.018015)]/[(997)(8.314)(298.15)] = 1.049 × 10⁻⁹ m. Thus ln(p_r*/p*) = (1.049 × 10⁻⁹)/(−5.0 × 10⁻⁹) = −0.2098, and p_r*/p* = e^(−0.2098) = 0.811. Capillary condensation occurs when the relative vapour pressure reaches about 0.811 (81.1% RH). [1 for signed r, 1 for constant/substitution, 1 for ratio]",
+ "θ = 0° 时 r = −R_pore = −5.0 × 10⁻⁹ m。常数 2σM/(ρRT) = 2×0.07197×0.018015/(997×8.314×298.15) = 1.049 × 10⁻⁹ m。于是 ln(p_r*/p*) = 1.049×10⁻⁹/(−5.0×10⁻⁹) = −0.2098，p_r*/p* = e^(−0.2098) = 0.811。相对蒸气压达到约 0.811（81.1% RH）时开始毛细凝结。[带符号 r、代入常数、比值各 1 分]"),
+ part(3,"If the contact angle with the pore wall is 60.0° instead, determine the curvature radius of the meniscus and the new relative vapour pressure for capillary condensation. Does condensation become easier or harder as θ increases from 0° to 60°?",
+ "For a cylindrical pore the meniscus radius is r = R_pore/cosθ = 5.0 nm/0.500 = 10.0 nm; it is concave, so r = −10.0 × 10⁻⁹ m. Then ln(p_r*/p*) = (1.049 × 10⁻⁹)/(−10.0 × 10⁻⁹) = −0.1049, and p_r*/p* = e^(−0.1049) = 0.900. The required relative vapour pressure rises from 0.811 to 0.900, so capillary condensation becomes harder as θ increases. [1 for r = R/cosθ, 1 for ratio, 1 for harder with comparison]",
+ "圆柱孔中弯月面半径 r = R_pore/cosθ = 5.0 nm/0.500 = 10.0 nm；凹液面取 r = −10.0 × 10⁻⁹ m。则 ln(p_r*/p*) = 1.049×10⁻⁹/(−10.0×10⁻⁹) = −0.1049，p_r*/p* = e^(−0.1049) = 0.900。所需相对蒸气压从 0.811 升到 0.900，所以 θ 增大使毛细凝结更难。[r=R/cosθ、比值、比较结论各 1 分]"),
+ part(1,"Give one practical consequence of this effect.",
+ "Silica gel can adsorb/condense water vapour from air at relative humidities well below saturation because its small pores lower the equilibrium vapour pressure; this is why it works as a drying agent. [1 for any sound consequence]",
+ "硅胶能在远低于饱和的相对湿度下吸附/凝结空气中的水蒸气，因为小孔中的凹液面降低了平衡蒸气压；这正是它可作干燥剂的原因。[合理结果 1 分]")
+],null,"Kelvin equation and capillary condensation");
+
+problem("8 · 102–120","Nitrogen gas is adsorbed on a non-porous solid at 77 K. The data in the table are obtained. Assume that the adsorption obeys the Langmuir equation. Use: molar volume of an ideal gas at STP = 22.4 dm³ mol⁻¹; N_A = 6.022 × 10²³ mol⁻¹; cross-sectional area of one adsorbed N₂ molecule = 0.162 nm².",[
+ part(2,"Show how the Langmuir isotherm is rearranged into a linear form using p/V and p. State what the slope and intercept represent.",
+ "θ = V/V_m = bp/(1 + bp). Rearranging gives p/V = p/V_m + 1/(bV_m). A plot of p/V against p is linear with slope = 1/V_m and intercept = 1/(bV_m). [1 for the rearranged equation, 1 for slope and intercept]",
+ "θ = V/V_m = bp/(1+bp)。重排得 p/V = p/V_m + 1/(bV_m)。以 p/V 对 p 作图为直线，斜率 = 1/V_m，截距 = 1/(bV_m)。[重排公式 1 分，斜率、截距含义 1 分]"),
+ part(3,"Using suitable points from the table, determine the slope and intercept, then calculate V_m and b with units.",
+ "Read p/V: at 2.00 kPa, 2.00/40.0 = 0.0500 kPa g cm⁻³; at 10.0 kPa, 10.0/66.7 ≈ 0.150 kPa g cm⁻³. Slope = (0.150 − 0.0500)/(10.0 − 2.00) = 0.0125 g cm⁻³. Intercept = 0.0500 − 0.0125(2.00) = 0.0250 kPa g cm⁻³. Hence V_m = 1/slope = 80.0 cm³ g⁻¹ and b = 1/(V_m × intercept) = 1/(80.0 × 0.0250) = 0.500 kPa⁻¹ (allow small rounding differences). [1 for p/V values or slope, 1 for intercept, 1 for both V_m and b with units]",
+ "先求 p/V：2.00 kPa 时 2.00/40.0 = 0.0500 kPa g cm⁻³；10.0 kPa 时 10.0/66.7 ≈ 0.150 kPa g cm⁻³。斜率 = (0.150−0.0500)/(10.0−2.00) = 0.0125 g cm⁻³；截距 = 0.0500−0.0125×2.00 = 0.0250 kPa g cm⁻³。故 V_m = 1/斜率 = 80.0 cm³ g⁻¹，b = 1/(V_m×截距) = 1/(80.0×0.0250) = 0.500 kPa⁻¹（允许合理舍入差异）。[p/V 或斜率 1 分，截距 1 分，V_m、b 及单位 1 分]"),
+ part(2,"Calculate the specific surface area of the solid in m² g⁻¹.",
+ "At monolayer coverage, n = V_m/22400 cm³ mol⁻¹ = 80.0/22400 = 3.57 × 10⁻³ mol g⁻¹. Number of N₂ molecules per gram = nN_A = 2.15 × 10²¹ g⁻¹. Area per gram = (2.15 × 10²¹)(0.162 × 10⁻¹⁸ m²) = 3.48 × 10² m² g⁻¹ (≈ 348 m² g⁻¹). [1 for n or molecule number, 1 for result with unit]",
+ "铺满单层时每克吸附质的物质的量 n = V_m/22400 = 80.0/22400 = 3.57 × 10⁻³ mol g⁻¹；每克分子数 = nN_A = 2.15 × 10²¹ g⁻¹；比表面 = (2.15×10²¹)(0.162×10⁻¹⁸ m²) = 348 m² g⁻¹。[n 或分子数 1 分，结果与单位 1 分]"),
+ part(2,"Nitrogen physisorption at 77 K is normally analysed by BET rather than Langmuir. Give two reasons why BET is more appropriate for this measurement.",
+ "At 77 K nitrogen physisorption readily forms multilayers, whereas Langmuir assumes a single monolayer on a uniform surface with no interactions between adsorbed molecules. BET extends the Langmuir picture to multilayer adsorption, treating the first layer differently from later layers whose heat is close to the condensation heat, so it gives a more reliable monolayer capacity V_m and specific surface area. BET measurements are typically analysed over p/p_s ≈ 0.05–0.35. [1 for multilayer vs monolayer, 1 for BET assumptions/range or better V_m]",
+ "77 K 下氮气物理吸附容易形成多分子层，而 Langmuir 假设均匀表面上单分子层、吸附分子无相互作用；BET 把 Langmuir 图像推广到多分子层，第一层与后续层吸附热不同，后续层接近凝聚热，因此能得到更可靠的 V_m 与比表面；BET 一般取 p/p_s ≈ 0.05～0.35 分析。[多分子层与单分子层对比 1 分，BET 假设/范围或更可靠 V_m 1 分]")
+],[["p / kPa", "2.00", "4.00", "6.00", "8.00", "10.0"], ["V / (cm³ g⁻¹)", "40.0", "53.3", "60.0", "64.0", "66.7"]],"Langmuir adsorption and specific surface area");
+
+problem("9 · 14–18, 81–86","A student mixes 30.0 mL of 0.0100 mol L⁻¹ AgNO₃ solution with 40.0 mL of 0.0100 mol L⁻¹ KI solution. AgI precipitates quantitatively, and the excess reactant stabilizes the sol. A purified sample of this sol gives the coagulation values in the table under identical conditions. Assume that the quoted coagulation values still apply after dilution.",[
+ part(2,"Calculate the initial amounts (in mmol) of AgNO₃ and KI, and identify the excess reactant and its excess amount.",
+ "AgNO₃: 30.0 mL × 0.0100 mol L⁻¹ = 0.300 mmol. KI: 40.0 mL × 0.0100 mol L⁻¹ = 0.400 mmol. They react 1:1 to form AgI, so 0.300 mmol of each is consumed; KI is in excess by 0.100 mmol. [1 for both initial amounts, 1 for excess KI and 0.100 mmol]",
+ "AgNO₃：30.0 mL × 0.0100 mol L⁻¹ = 0.300 mmol；KI：40.0 mL × 0.0100 mol L⁻¹ = 0.400 mmol。二者按 1∶1 生成 AgI，各消耗 0.300 mmol，KI 过量 0.100 mmol。[初始物质的量 1 分，过量物及过量值 1 分]"),
+ part(3,"State the potential-determining ion, the sign of the charge on the colloidal particle and the counterion in the stabilizing electrolyte. Write the formula of the electrically neutral colloidal micelle using m, n and x.",
+ "With excess KI, I⁻ is preferentially adsorbed on the AgI nucleus, so I⁻ is the potential-determining ion and the colloidal particle is negatively charged. K⁺ is the counterion. The neutral colloidal micelle is [(AgI)ₘ · n I⁻ · (n − x)K⁺]ˣ⁻ · x K⁺. [1 for I⁻ and negative sign, 1 for K⁺ counterion, 1 for the charge-balanced formula]",
+ "KI 过量时 AgI 胶核优先吸附 I⁻，所以 I⁻ 是电位决定离子，胶粒带负电；K⁺ 是反离子。电中性胶团表达式为 [(AgI)ₘ · n I⁻ · (n−x)K⁺]ˣ⁻ · xK⁺。[I⁻ 及负电 1 分，反离子 K⁺ 1 分，电荷平衡的胶团式 1 分]"),
+ part(2,"Which electrolyte has the greatest coagulating power? Calculate its coagulating power relative to NaCl (use the inverse ratio of coagulation values) and explain the trend in terms of counterion valence.",
+ "For a negative sol, the counterions are cations. AlCl₃ has the lowest coagulation value (0.0741 mmol L⁻¹), so it has the greatest coagulating power. Power(AlCl₃)/Power(NaCl) = (1/0.0741)/(1/54.0) = 54.0/0.0741 ≈ 729 = 3⁶. This agrees with the Schulze–Hardy scaling power ∝ |z|⁶: Al³⁺ (z=3) versus Na⁺ (z=1); MgCl₂ gives about 2⁶ = 64. [1 for AlCl₃, 1 for ratio and valence explanation]",
+ "负溶胶的反离子为阳离子。AlCl₃ 的聚沉值最小（0.0741 mmol L⁻¹），聚沉能力最强。聚沉能力之比 = (1/0.0741)/(1/54.0) = 54.0/0.0741 ≈ 729 = 3⁶，符合 Schulze–Hardy 规则“聚沉能力 ∝ |z|⁶”：Al³⁺（z=3）对 Na⁺（z=1）；MgCl₂ 约为 2⁶=64 倍。[AlCl₃ 判断 1 分，比值与价数解释 1 分]"),
+ part(2,"A 10.0 mL portion of 0.100 mmol L⁻¹ AlCl₃ is mixed with 30.0 mL of the purified sol. Calculate the final AlCl₃ concentration after mixing and predict whether complete coagulation is expected within the test time. Explain briefly.",
+ "Total volume = 10.0 + 30.0 = 40.0 mL. Final concentration of added AlCl₃ = (10.0 mL × 0.100 mmol L⁻¹)/40.0 mL = 0.0250 mmol L⁻¹. This is well below the coagulation value 0.0741 mmol L⁻¹, so complete coagulation is not expected within the specified test time. [1 for dilution calculation, 1 for comparison and conclusion]",
+ "混合后总体积 = 10.0 + 30.0 = 40.0 mL。加入的 AlCl₃ 终浓度 = 10.0 mL × 0.100 mmol L⁻¹ / 40.0 mL = 0.0250 mmol L⁻¹，远低于其聚沉值 0.0741 mmol L⁻¹，所以规定时间内预计不会完全聚沉。[稀释计算 1 分，比较与结论 1 分]")
+],[["Electrolyte", "NaCl", "MgCl₂", "AlCl₃"], ["Coagulation value / (mmol L⁻¹)", "54.0", "0.844", "0.0741"]],"AgI sol structure and coagulation");
+
+problem("9 · 40–62, 79","Two dilute sols, P and Q, contain spherical particles of the same solid in the same liquid at 298 K. The particle radii are 6.00 nm (P) and 18.0 nm (Q). The liquid viscosity is 1.20 × 10⁻³ Pa s, and the solid is denser than the liquid by 1.40 × 10³ kg m⁻³. Use k_B = 1.381 × 10⁻²³ J K⁻¹ and g = 9.81 m s⁻². Assume Stokes flow, independent particles and the Rayleigh scattering regime.",[
+ part(3,"Use the Stokes–Einstein relation to calculate the diffusion coefficient of sol P in m² s⁻¹. Then calculate its one-dimensional root-mean-square displacement over 10.0 s in μm.",
+ "r_P = 6.00 × 10⁻⁹ m. D_P = k_BT/(6πηr_P) = (1.381 × 10⁻²³)(298)/[6π(1.20 × 10⁻³)(6.00 × 10⁻⁹)] = 3.03 × 10⁻¹¹ m² s⁻¹. The one-dimensional rms displacement is √(2D_Pt) = √[2(3.03 × 10⁻¹¹)(10.0)] = 2.46 × 10⁻⁵ m = 24.6 μm. [1 for equation, 1 for D, 1 for displacement with conversion]",
+ "r_P = 6.00 × 10⁻⁹ m。D_P = k_BT/(6πηr_P) = 1.381×10⁻²³×298/[6π×1.20×10⁻³×6.00×10⁻⁹] = 3.03 × 10⁻¹¹ m² s⁻¹。一维均方根位移 √(2D_Pt) = √[2×3.03×10⁻¹¹×10.0] = 2.46 × 10⁻⁵ m = 24.6 μm。[公式 1 分，D 1 分，位移及换算 1 分]"),
+ part(2,"Calculate the terminal settling speed of particles in sol Q in m s⁻¹. How many times faster do Q particles settle than P particles?",
+ "For Q, r_Q = 18.0 × 10⁻⁹ m. From Stokes settling, v = 2r²(ρ − ρ₀)g/(9η) = 2(18.0 × 10⁻⁹)²(1.40 × 10³)(9.81)/[9(1.20 × 10⁻³)] = 8.24 × 10⁻¹⁰ m s⁻¹. Since v ∝ r², v_Q/v_P = (18.0/6.00)² = 9.00. [1 for v_Q, 1 for ratio 9]",
+ "对 Q，r_Q = 18.0 × 10⁻⁹ m。由 Stokes 沉降公式 v = 2r²(ρ−ρ₀)g/(9η) = 2×(18.0×10⁻⁹)²×1.40×10³×9.81/(9×1.20×10⁻³) = 8.24 × 10⁻¹⁰ m s⁻¹。因 v ∝ r²，v_Q/v_P = (18.0/6.00)² = 9.00。[v_Q 1 分，比值 1 分]"),
+ part(2,"At fixed wavelength, predict the ratio of scattered intensities I(Q)/I(P) at equal particle number concentrations, and at equal total mass concentrations. Explain the different scalings in one sentence.",
+ "In the Rayleigh regime I ∝ νV²/λ⁴, with V ∝ r³. At equal particle number concentration ν is the same, so I(Q)/I(P) = (r_Q/r_P)⁶ = 3⁶ = 729. At equal mass concentration c = νVρ_g, ν ∝ 1/V ∝ r⁻³, so I ∝ c r³ and I(Q)/I(P) = (r_Q/r_P)³ = 27. [1 for 729 with r⁶ scaling, 1 for 27 with r³ scaling]",
+ "Rayleigh 区 I ∝ νV²/λ⁴，且 V ∝ r³。粒子数浓度相同时 ν 相同，I(Q)/I(P) = (r_Q/r_P)⁶ = 3⁶ = 729。质量浓度相同时 c = νVρ_g，ν ∝ 1/V ∝ r⁻³，故 I ∝ c r³，I(Q)/I(P) = (r_Q/r_P)³ = 27。[729 与 r⁶ 1 分，27 与 r³ 1 分]"),
+ part(2,"At sedimentation equilibrium, which sol shows the steeper fractional decrease in particle concentration with height? Justify your answer using the dependence on particle radius or on v/D.",
+ "At sedimentation equilibrium, d ln c/dh = −(4/3)πr³(ρ − ρ₀)gL/(RT). The magnitude scales as r³, so sol Q (radius three times P) has a factor 3³ = 27 steeper fractional decrease than P. Equivalently v/D ∝ r³, so the larger particles settle faster relative to diffusion and maintain a steeper gradient. [1 for Q, 1 for r³ or v/D justification]",
+ "沉降平衡时 d ln c/dh = −(4/3)πr³(ρ−ρ₀)gL/(RT)，其大小 ∝ r³。Q 的半径是 P 的 3 倍，故浓度随高度相对下降的陡度是 P 的 3³ = 27 倍。等价地 v/D ∝ r³，大粒子沉降相对于扩散更快，因而维持更陡的浓度梯度。[选 Q 1 分，r³ 或 v/D 理由 1 分]")
+],null,"Brownian motion, sedimentation and Rayleigh scattering");
+
+
+</script>
+ <script>
+'use strict';
+const SITE_EXPIRES_AT=Date.parse('2027-01-16T00:00:00+08:00');
+if(Date.now()>=SITE_EXPIRES_AT){
+ try{Object.keys(localStorage).filter(k=>k.startsWith('pc2.mock')).forEach(k=>localStorage.removeItem(k))}catch{}
+ document.title='Site expired · 已销毁';
+ const expiredRoot=document.querySelector('#root');
+ if(expiredRoot)expiredRoot.innerHTML='<div class="frame" style="max-width:680px;padding:72px 24px"><h1>This site has expired.</h1><p style="margin-top:18px;line-height:1.7">本站已于 2027-01-16 00:00（北京时间）自动停止服务并销毁。<br>This site automatically expired and was destroyed on 16 January 2027 (Asia/Shanghai).</p></div>';
+ const expiredNotice=document.querySelector('#notice');if(expiredNotice)expiredNotice.hidden=true;
+ throw new Error('Site expired');
+}
+const root=document.querySelector('#root'), popup=document.querySelector('#confirm'), warning=document.querySelector('#notice');
+const examKey='pc2.mockB.2026.v1', limit=150*60*1000;
+const letter='ABCD';
+const el=id=>document.getElementById(id);
+const html=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const pad=n=>String(n).padStart(2,'0');
+const date=x=>new Date(x).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const timeStr=ms=>{let t=Math.max(0,Math.ceil(ms/1000));return [Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(pad).join(':')};
+const info=sections.map((s,i)=>{const list=paper.filter(q=>q.s===i);return {...s,list,marks:list.reduce((a,x)=>a+x.marks,0)}});
+function button(text,act,kind='secondary',extra=''){return '<button type="button" class="'+kind+'" data-act="'+act+'" '+extra+'>'+text+'</button>'}
+const logo='<svg class="logo" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#10395b"/><circle cx="20" cy="20" r="11" stroke="#89f0df" stroke-width="1.6"/><path d="M7 24 Q13 18 20 21 T33 19" stroke="#89f0df" stroke-width="1.5"/><circle cx="28" cy="12" r="4.5" fill="#fff"/></svg>';
+function art(){
+ let tails='',points='';
+ for(let i=0;i<34;i++) {
+  const a=360*i/34;
+  tails+='<g transform="rotate('+a+')"><path d="M-3-132 q-4 6 0 13 t0 13 m6 -26 q-4 6 0 13 t0 13" stroke="#98f1df" fill="none" stroke-width="1.6" opacity=".78"/><circle cy="-139" r="7.3" fill="url(#head)" stroke="#c4f7f1" stroke-width=".65"/></g>';
+ }
+ for(let i=0;i<120;i++)points+='<circle cx="'+(i*109%522)+'" cy="'+(i*i*73%341)+'" r="'+(i%3*.46+.67)+'" fill="#b6f3ff" opacity="'+(.12+(i%5)*.1)+'"/>';
+ return `<svg class="art" aria-hidden="true" viewBox="0 0 520 350">
+ <defs>
+ <radialGradient id="drop" cx="33%" cy="23%" r="80%"><stop stop-color="#77e8e0"/><stop offset=".26" stop-color="#2593bb"/><stop offset=".63" stop-color="#155285"/><stop offset=".88" stop-color="#0a3666"/><stop offset="1" stop-color="#3bb8cb"/></radialGradient>
+ <radialGradient id="head" cx="30%" cy="20%" r="85%"><stop stop-color="white"/><stop offset=".34" stop-color="#8df3e0"/><stop offset="1" stop-color="#1984ab"/></radialGradient>
+ <linearGradient id="shine" x2="0" y2="1"><stop stop-color="white" stop-opacity=".8"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <pattern id="sci" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#acdef9" opacity=".14"/></pattern>
+ </defs>
+ <rect width="520" height="350" fill="url(#sci)"/>${points}
+ <g transform="translate(268 180)">
+ <g stroke="#a7e9ff" stroke-width=".9" fill="none" opacity=".52"><circle r="168" stroke-dasharray="3 7"/><circle r="194" opacity=".3"/><path d="M-220 0H230 M0-180V178" stroke-dasharray="12 5 1 5"/><ellipse rx="240" ry="63" transform="rotate(-23)"/></g>
+ <circle r="135" fill="url(#drop)" stroke="#abefee" opacity=".9"/>
+ ${tails}<circle r="101" fill="url(#drop)" stroke="#84d5ed" stroke-width="1.1"/>
+ <ellipse cx="-9" cy="-54" rx="69" ry="30" transform="rotate(-26)" fill="url(#shine)" opacity=".64"/>
+ <path d="M-78 50A94 94 0 0 0 87 27A109 109 0 0 1-78 50" fill="#68dbee" opacity=".55"/>
+ <path d="M-101 0 Q0 43 101 0 M-101 0 Q0-45 101 0" fill="none" stroke="#d8ffff" opacity=".42" stroke-dasharray="3 5"/>
+ <circle r="3" fill="white"/><path d="M0 0 L105 -91 H203" fill="none" stroke="#cbf0fd"/><circle cx="105" cy="-91" r="3.4" fill="#d3f8f2"/>
+ <circle cx="-181" cy="94" r="16" fill="url(#drop)" stroke="#a2e7f5"/><circle cx="-161" cy="123" r="6" fill="url(#head)"/>
+ <circle cx="176" cy="-116" r="10" fill="url(#head)"/>
+ </g></svg>`
+}
+let state={current:null,history:[]}, mode='home',idx=0,attempt=null,temporary=false;
+try {state=JSON.parse(localStorage.getItem(examKey))||state} catch {temporary=true}
+function warn(msg){warning.hidden=false;warning.textContent=msg}
+function save(){
+ try {localStorage.setItem(examKey,JSON.stringify(state)); if(temporary){temporary=false; warning.hidden=true}}
+ catch {temporary=true;warn('Storage unavailable. Keep this tab open and download your answers before leaving.')}
+}
+const idOf=(q,i=0)=>q.n+'.'+i;
+function answer(q,i=0,x=attempt){return x.answers[idOf(q,i)]??''}
+function count(q,x=attempt){return q.parts.filter((p,i)=>answer(q,i,x).trim()).length}
+function full(q,x=attempt){return count(q,x)===q.parts.length}
+function done(x=attempt){return paper.filter(q=>full(q,x)).length}
+function term(v){return v.normalize('NFKC').toLowerCase().replace(/[’']/g,'').replace(/[\s.\-‐–‑]/g,'')}
+function numeric(raw,unit) {
+ let s=raw.normalize('NFKC').toLowerCase().trim().replace(/[−–]/g,'-');
+ if(unit&&s.endsWith(unit.toLowerCase()))s=s.slice(0,-unit.length).trim();
+ s=s.replace(/\s*(?:x|×|\*)\s*10\s*\^\s*([+-]?\d+)$/,'e$1');
+ if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/.test(s))return NaN;
+ return Number(s);
+}
+function correct(q,x){
+ const a=answer(q,0,x).trim();if(!a)return false;
+ if(q.s===0)return a===q.key;
+ if(Array.isArray(q.key))return q.key.some(v=>term(v)===term(a));
+ return Math.abs(numeric(a,q.unit)-q.key)<=q.tol;
+}
+function score(q,i,x=attempt){
+ const id=idOf(q,i);if(x.scores[id]!==undefined)return x.scores[id];
+ if(q.s<2)return correct(q,x)?q.marks:0;
+ return answer(q,i,x).trim()?null:0;
+}
+function tally(x,items=paper){
+ let got=0,max=0,pending=0;
+ for(const q of items)q.parts.forEach((p,i)=>{const n=score(q,i,x);if(n===null)pending+=p.m;else{got+=n;max+=p.m}});
+ return {got,max,pending};
+}
+function banner(right=''){
+ return '<div class="mast"><div class="frame bar"><div class="brand">'+logo+'<span>Physical Chemistry II</span><i>Mock B</i></div><div class="actions">'+right+'</div></div></div>';
+}
+function home(){
+ if(popup.open)popup.close();
+ mode='home';attempt=state.current;
+ if(attempt&&Date.now()>=attempt.end){submit(true);return}
+ const active=!!attempt;
+ const line=(en,zh)=>'<div class="pair"><p>'+en+'</p><p lang="zh">'+zh+'</p></div>';
+ root.innerHTML=banner((state.history.length?button('Results ('+state.history.length+')','history','plain'):'')+'<span class="saved" id="homeStatus">'+(active?'Timer running':'Ready to start')+'</span>')+
+ `<div class="frame landing">
+ <div class="hero">${art()}<div class="cover">
+ <div class="overline">FINAL EXAMINATION &nbsp; / &nbsp; MOCK B</div>
+ <h1>Physical Chemistry II</h1>
+ <p lang="zh" class="subtitle">物理化学 II　期末模拟卷 B</p>
+ <p class="course">Surface Phenomena &amp; Colloids<br><span lang="zh">表面现象与胶体</span></p>
+ <div class="heroFoot">${button(active?'Resume exam':'Start exam',active?'resume':'start','start')}${active?'<b id="time"></b><span>'+done()+'/40 complete</span>':'<span>150 min &nbsp; / &nbsp; 100 marks &nbsp; / &nbsp; 40 questions</span>'}</div></div>
+ </div>
+ <div class="intro">
+ <section class="paperplan"><h2>Paper structure <span lang="zh">试卷结构</span></h2>
+ <div class="planrow planhead"><span>Section</span><span>Questions</span><span>Marks</span><span>Min</span></div>
+ ${info.map(s=>'<div class="planrow"><div><b>'+s.key+'</b><div>'+s.title+'<small lang="zh">'+s.zh+'</small></div></div><span>'+s.list.length+'</span><span>'+s.marks+'</span><span>'+s.time+'</span></div>').join('')}
+ <div class="planrow total"><strong>Total · 合计</strong><span>40</span><span>100</span><span>150</span></div>
+ <p class="fine">Suggested section times · 各部分时间为建议用时</p></section>
+ <section><h2>Before you begin <span lang="zh">考前说明</span></h2>
+ ${line('Answer primarily in English. You may use Chinese to clarify your reasoning. Use a calculator and show units.','请以英文为主，可用中文补充说明。可使用计算器，计算题需写出过程和单位。')}
+ ${line('Start only when ready. The clock runs for 150 minutes, even if you close this tab. Your work is saved in this browser.','点击开始后连续计时 150 分钟，关页不停表。答案仅保存在当前浏览器，请用同一设备和浏览器继续。')}
+ ${line('At time expiry the paper locks. After submission, check the English and Chinese solutions. A and B are marked automatically. Use the rubrics for C and D.','到时锁卷，提交后开放中英对照解析。A、B 自动评分，C、D 按得分点自评，可在成绩页查看薄弱点诊断。')}
+ </section></div>
+ <section id="records"><h2>Past attempts <span lang="zh">历史记录</span></h2>${state.history.map((x,i)=>{
+ const t=tally(x);return '<div class="record"><div><strong>Attempt '+(state.history.length-i)+'</strong><p class="fine">'+date(x.finished)+' · '+done(x)+'/40 complete</p></div><span>'+t.got+'/'+t.max+(t.pending?' marked · '+t.pending+' pending':' marks')+'</span>'+button('Review','record-'+i)+'</div>'}).join('')||'<p class="fine">No submissions yet. 暂无交卷记录。</p>'}</section>
+ </div>`;
+ window.scrollTo(0,0);tick()
+}
+function start(){
+ if(state.current){resume();return}
+ const now=Date.now();state.current={start:now,end:now+limit,answers:{},flags:{},scores:{},pos:0};save();resume()
+}
+function resume(){attempt=state.current;if(!attempt)return home();mode='exam';idx=attempt.pos;draw()}
+function tick(){
+ const live=state.current;if(!live)return;
+ const left=live.end-Date.now();
+ if(left<=0){submit(true);return}
+ const t=el('time');if(t){t.textContent=timeStr(left);t.classList.toggle('late',left<600000)}
+}
+function submit(auto){
+ if(!state.current)return;
+ const x=state.current;x.finished=auto?x.end:Math.min(Date.now(),x.end);x.auto=auto;state.history.unshift(x);
+ state.current=null;save();attempt=x;idx=0;mode='summary';summary()
+}
+function ask(){
+ const open=paper.filter(q=>!full(q)),flags=paper.filter(q=>attempt.flags[q.n]);
+ el('dialogbody').innerHTML='<h2>Submit this paper?</h2><p>'+done()+' of 40 questions are complete. '+flags.length+' flagged.</p>'+
+ (open.length?'<p class="attention">Incomplete questions · '+open.map(q=>q.n).join(', ')+'</p>':'')+
+ '<p>Submission locks your answers and opens the bilingual solutions.</p><div class="row">'+button('Keep working','close')+(open.length?button('First incomplete','goto-'+(open[0].n-1)):'')+button('Submit now','finish','primary')+'</div>';
+ popup.showModal()
+}
+function navState(q){
+ if(mode==='review'){
+ const t=tally(attempt,[q]);return t.pending?'pending':t.got===q.marks?'right':t.got?'partial':'wrong'
+ }
+ return full(q)?'complete':count(q)?'partial':'empty'
+}
+function nav(){
+ return '<div class="navTop"><strong>Question map</strong><span id="mapCount">'+(mode==='exam'?done()+'/40':'Review')+'</span></div>'+info.map(s=>
+ '<div class="navblock"><div class="navtitle">'+s.key+' · '+s.title+'</div><div class="numbers">'+s.list.map(q=>{
+ const cls=navState(q),flag=attempt.flags[q.n];return button(q.n,'goto-'+(q.n-1),'num '+cls+(idx===q.n-1?' here':'')+(flag?' flagged':''),'aria-label="Question '+q.n+', '+cls+(flag?', flagged':'')+'" '+(idx===q.n-1?'aria-current="step"':''))}).join('')+'</div></div>').join('')+
+ '<div class="legend">'+(mode==='exam'?'<span class="complete">Complete</span><span class="partial">Partial</span><span class="flagged">Flagged</span>':'<span class="right">Full</span><span class="wrong">Zero</span><span class="partial">Partial</span><span class="pending">Unmarked</span>')+'</div>';
+}
+function table(q){
+ return !q.table?'':'<div class="tablewrap" tabindex="0"><table>'+q.table.map((row,i)=>'<tr>'+row.map((v,j)=>i&&j?'<td>'+v+'</td>':'<th scope="'+(i?'row':'col')+'">'+v+'</th>').join('')+'</tr>').join('')+'</table></div>';
+}
+function options(q,x=attempt,review=false){
+ return '<div class="choices" role="radiogroup" aria-label="Choices">'+q.opts.map((o,i)=>{
+ const a=letter[i],chosen=answer(q,0,x)===a;
+ return '<label class="choice'+(chosen?' picked':'')+(review&&q.key===a?' correct':'')+(review&&chosen&&q.key!==a?' bad':'')+'"><input type="radio" name="q'+q.n+'" data-id="'+q.n+'.0" value="'+a+'" '+(chosen?'checked ':'')+(review?'disabled':'')+'><b>'+a+'</b><span>'+html(o)+'</span>'+(review&&q.key===a?'<small>Key</small>':'')+'</label>'}).join('')+'</div>'
+}
+function field(q,p,i){
+ const id=idOf(q,i),a=html(answer(q,i)),attr='id="ans'+i+'" data-id="'+id+'" aria-label="Answer for question '+q.n+(q.parts.length>1?letter[i].toLowerCase():'')+'"';
+ if(!q.s)return options(q)+'<div class="clear">'+button('Clear selection','clear','plain')+'</div>';
+ if(q.s===1)return '<div class="fill"><input autocomplete="off" spellcheck="false" type="text" '+attr+' value="'+a+'" placeholder="'+(Array.isArray(q.key)?'Enter the missing term':'Enter a number')+'"><strong>'+q.unit+'</strong></div><p class="fine">'+(Array.isArray(q.key)?'Use a word or short phrase.':'Enter the number only. Scientific notation such as 2.5e-3 is accepted.')+'</p>';
+ return '<textarea '+attr+' rows="'+(q.s===2?9:4)+'" spellcheck="false" placeholder="'+(q.s===2?'Write your answer here.':'Show your reasoning or working here.')+'">'+a+'</textarea>'
+}
+function solution(q,p,i){
+ const a=answer(q,i),current=score(q,i),key=q.s===0?q.key+' · '+q.opts[letter.indexOf(q.key)]:q.s===1?(Array.isArray(q.key)?q.key[0]:q.key+' '+q.unit):'';
+ const label=q.s<2?'Adjust marks for an equivalent answer':'Award marks for matching ideas, including equivalent wording';
+ return (q.s===0?options(q,attempt,true):'')+'<div class="response"><div class="fine">Your answer</div><div class="verbatim">'+(a.trim()?html(a):'No answer')+'</div></div>'+
+ '<section class="solution"><h3>'+(q.s<2?'Answer · 参考答案':'Model answer · 参考答案')+'</h3>'+(key?'<b>'+html(key)+'</b>':'')+
+ '<div class="dual"><div lang="en">'+html(p.en)+'</div><div lang="zh">'+html(p.zh)+'</div></div></section>'+
+ '<div class="markRow"><label for="mark'+i+'">'+label+'</label><select id="mark'+i+'" data-mark="'+i+'">'+
+ (q.s<2?'<option value="auto" '+(attempt.scores[idOf(q,i)]===undefined?'selected':'')+'>Auto · '+(correct(q,attempt)?p.m:0)+' / '+p.m+'</option>':'<option value="" '+(current===null?'selected':'')+'>Unmarked</option>')+
+ Array.from({length:2*p.m+1},(_,k)=>k/2).map(n=>'<option value="'+n+'" '+(current===n&&(q.s>1||attempt.scores[idOf(q,i)]!==undefined)?'selected':'')+'>'+n+' / '+p.m+'</option>').join('')+'</select></div>';
+}
+function draw(top=true){
+ if(popup.open)popup.close();
+ let q=paper[idx],s=info[q.s],rev=mode==='review';
+ if(!rev){attempt.pos=idx;save()}
+ const right=rev?button('Results','summary','primary')+button('Home','home','plain'):
+ '<span id="saveState" class="saved">'+(temporary?'Unsaved':'Saved locally')+'</span><strong id="time" role="timer"></strong>'+button('Submit paper','ask','primary');
+ root.innerHTML=banner(right)+`<div class="frame workspace">
+ <div class="examMain">
+ <div class="progressTop"><span>${rev?'REVIEW':'SECTION'} ${s.key} &nbsp; / &nbsp; ${s.title}</span>${rev?'<span id="marked"></span>':'<span id="complete">'+done()+' of 40 complete</span>'}</div>
+ <div class="track"><div id="progress" style="width:${rev?100:done()*2.5}%"></div></div>
+ <div class="exNav">${button('Question map','map','plain')}<span>Question ${q.n} of 40</span></div>
+ <article><div class="qtop"><h1 tabindex="-1">Question ${q.n}</h1><span>${q.marks} mark${q.marks===1?'':'s'}</span>${rev?'':button(attempt.flags[q.n]?'Flagged':'Flag for review','flag','flag '+(attempt.flags[q.n]?'on':''),'aria-pressed="'+!!attempt.flags[q.n]+'"')}</div>
+ <div class="instruction">${s.tip}</div><div class="stem">${html(q.stem)}</div>${table(q)}
+ ${q.parts.map((p,i)=>'<div class="part">'+(p.t?'<div class="task"><b>('+letter[i].toLowerCase()+')</b><span>'+html(p.t)+' <em>['+p.m+']</em></span></div>':'')+(rev?solution(q,p,i):field(q,p,i))+'</div>').join('')}
+ ${rev?'<p class="fine ref">Topic · '+html(q.topic||'')+'<br>Lecture slides · Chapter / slide numbers &nbsp; '+q.ref+'</p>':''}
+ </article>
+ <div class="move">${button('Previous','prev','secondary',idx?'':'disabled')}${rev?button('Results','summary','plain'):button('Save &amp; exit','exit','plain')}${idx===paper.length-1?button(rev?'Score report':'Check &amp; submit',rev?'summary':'ask','primary'):button('Next question','next','primary')}</div>
+ </div><aside id="nav">${nav()}</aside></div>`;
+ if(rev)markProgress();else tick();
+ if(top)window.scrollTo(0,0)
+}
+function markProgress(){
+ const t=tally(attempt);el('marked').textContent=t.got+' / '+t.max+(t.pending?' marked':' total')
+}
+function update(){
+ if(el('nav'))el('nav').innerHTML=nav();
+ if(mode==='exam'){
+  el('complete').textContent=done()+' of 40 complete';
+  el('progress').style.width=done()*2.5+'%';
+  el('saveState').textContent=temporary?'Unsaved':'Saved locally'
+ }else if(mode==='review')markProgress()
+}
+function summary(){
+ if(popup.open)popup.close();
+ mode='summary';const x=attempt,t=tally(x),u=tally(x,paper.filter(q=>q.s<2));
+  const pending=paper.find(q=>tally(x,[q]).pending),changed=paper.some(q=>q.s<2&&x.scores[idOf(q)]!==undefined);
+  const weak=paper.filter(q=>{const z=tally(x,[q]);return z.got<z.max}).map(q=>{const z=tally(x,[q]);return 'Q'+q.n+' · '+q.topic+' ('+z.got+'/'+z.max+')'});
+ root.innerHTML=banner(button('Home','home','secondary'))+
+ `<div class="frame report"><div class="progressTop"><span>PAPER B &nbsp; / &nbsp; ${x.auto?'TIME EXPIRED':'SUBMITTED'}</span><span>${date(x.finished)}</span></div>
+ <h1>Score report</h1>
+ <div class="reportTop"><div><div class="eyebrow">${t.pending?'MARKED SO FAR':'TOTAL SCORE'}</div><strong>${t.got} <small>/ ${t.max}</small></strong></div>
+ <div>${t.pending?'<h3>'+t.pending+' marks awaiting assessment</h3><p>Compare your written answers with the bilingual rubrics. Unanswered parts count as zero.</p>':'<h3>Marking complete</h3><p>You can still review the worked solutions and adjust your marks.</p>'}
+ <p>Sections A &amp; B · ${u.got}/40 ${changed?'(adjusted)':'(automatic)'} &nbsp; · &nbsp; Time used ${timeStr(x.finished-x.start)}</p></div></div>
+ <div class="row">${button('Review answers','goto-0','primary')}${pending?button('Mark written work','goto-'+(pending.n-1)):''}${button('Download my answers','download')}${button('Copy answers','copy')}</div>
+ <div class="reportbody">${info.map(s=>{
+ let z=tally(x,s.list);
+ return '<div class="strip"><div><strong>'+s.key+' · '+s.title+'</strong><span>'+z.got+' / '+z.max+(z.pending?' marked &nbsp; · &nbsp; '+z.pending+' pending':' marks')+'</span></div><div class="reviewgrid">'+s.list.map(q=>button('Q'+q.n,'goto-'+(q.n-1),'num '+navState(q))).join('')+'</div></div>'
+ }).join('')}<div class="legend"><span class="right">Full marks</span><span class="partial">Partial marks</span><span class="wrong">Zero marks</span><span class="pending">Unmarked</span></div>
+  <div class="strip"><div><strong>Weak-spot diagnosis · 薄弱点</strong><span>${weak.length?weak.join(' &nbsp;｜&nbsp; '):'No scored losses yet. Finish C and D self-assessment to see topic-level gaps.'}</span></div></div></div>
+ <p class="fine">Select any question to view the solutions. Downloads include the prompts and your responses, without the answer key. Each attempt is kept separately in this browser.</p>
+ <div class="row">${button('Back to introduction','home')}${state.current?button('Resume current exam','resume'):button('Retake this paper','retake','plain')}</div></div>`;
+ window.scrollTo(0,0)
+}
+function responses(){
+ return 'Physical Chemistry II — Mock B\nSubmitted '+date(attempt.finished)+' | Time '+timeStr(attempt.finished-attempt.start)+'\n'+paper.map(q=>'\nQ'+q.n+' ['+q.marks+'] '+q.stem+'\n'+(q.opts?q.opts.map((o,i)=>letter[i]+'. '+o).join('\n')+'\n':'')+(q.table?q.table.map(row=>row.join(' | ')).join('\n')+'\n':'')+q.parts.map((p,i)=>(p.t?'('+letter[i].toLowerCase()+') '+p.t+' ['+p.m+']\n':'')+'Response: '+(answer(q,i).trim()||'(blank)')).join('\n')).join('\n')
+}
+function download(){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',responses()],{type:'text/plain;charset=utf-8'}));a.download='PCII-Mock-B-'+attempt.start+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+function dialog(markup){
+ el('dialogbody').innerHTML=markup;popup.showModal()
+}
+function gotoQuestion(i){
+ if(i<0||i>=paper.length)return;
+ if(mode==='summary')mode='review';idx=i;draw()
+}
+function onAnswer(e){
+ const f=e.target;if(mode!=='exam'||!f.dataset.id)return;
+ if(Date.now()>=attempt.end){submit(true);return}
+ attempt.answers[f.dataset.id]=f.value;save();
+ if(f.type==='radio')root.querySelectorAll('.choice').forEach(item=>item.classList.toggle('picked',item.querySelector('input').checked));
+ update()
+}
+root.addEventListener('input',onAnswer);
+root.addEventListener('change',e=>{
+ const f=e.target;if(mode!=='review'||f.dataset.mark===undefined)return;
+ const id=idOf(paper[idx],Number(f.dataset.mark));
+ if(f.value===''||f.value==='auto')delete attempt.scores[id];else attempt.scores[id]=Number(f.value);
+ save();update()
+});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+ if(state.current&&Date.now()>=state.current.end){submit(true);return}
+ const a=b.dataset.act;
+ if(a.startsWith('goto-')){gotoQuestion(Number(a.slice(5)));return}
+ if(a.startsWith('record-')){attempt=state.history[Number(a.slice(7))];summary();return}
+ switch(a){
+  case 'start': if(popup.open)popup.close();start();break;
+  case 'next':gotoQuestion(idx+1);break;
+  case 'prev':gotoQuestion(idx-1);break;
+  case 'resume':resume();break;
+  case 'ask':ask();break;
+  case 'finish':submit(false);break;
+  case 'close':popup.close();break;
+  case 'map':dialog('<div class="row">'+button('Close','close')+'</div>'+nav());break;
+  case 'exit':dialog('<h2>Leave the exam?</h2><p>'+(temporary?'Storage unavailable. Keep this tab open.':'Your answers are saved on this browser.')+' The countdown continues. Return before the deadline to finish.</p><div class="row">'+button('Keep working','close')+button('Return to introduction','home','primary')+'</div>');break;
+  case 'home':home();break;
+  case 'history':el('records').scrollIntoView({behavior:'smooth'});break;
+  case 'download':download();break;
+  case 'copy':
+   try{await navigator.clipboard.writeText(responses());b.textContent='Copied';setTimeout(()=>b.textContent='Copy answers',2400)}
+   catch{dialog('<h2>Copy your responses</h2><textarea rows="10" readonly id="copyText">'+html(responses())+'</textarea>'+button('Close','close'));el('copyText').select()}
+   break;
+  case 'retake':dialog('<h2>Start a new attempt?</h2><p>The same paper will open with a fresh 150-minute timer. Your earlier attempts will remain available.</p><div class="row">'+button('Cancel','close')+button('Start exam','start','primary')+'</div>');break;
+  case 'flag':
+   attempt.flags[idx+1]=!attempt.flags[idx+1];save();b.classList.toggle('on',attempt.flags[idx+1]);b.setAttribute('aria-pressed',String(attempt.flags[idx+1]));b.textContent=attempt.flags[idx+1]?'Flagged':'Flag for review';update();break;
+  case 'clear':
+   delete attempt.answers[idOf(paper[idx])];save();draw(false);break;
+  case 'summary':summary();break
+ }
+});
+window.addEventListener('storage',e=>{
+ if(e.key===examKey&&e.newValue){
+ const old=attempt?.start;state=JSON.parse(e.newValue);
+ if(mode==='exam'&&state.current?.start===old){attempt=state.current;draw(false)}
+ else if(mode==='review'||mode==='summary'){attempt=state.history.find(x=>x.start===old);if(attempt)(mode==='review'?draw(false):summary());else home()}
+ else home()
+ }
+});
+window.addEventListener('pageshow',tick);
+document.addEventListener('visibilitychange',tick);
+if(temporary)warn('Browser storage unavailable. Keep this tab open to avoid losing work.');
+home();setInterval(tick,1000);
+
+</script>
+</body>
+</html>

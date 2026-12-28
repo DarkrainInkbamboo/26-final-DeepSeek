@@ -1,0 +1,116 @@
+name: Self-destruct public exam site after expiry
+
+# Expiry: 2027-01-16 00:00 Asia/Shanghai = 2027-01-15 16:00 UTC.
+# A second trigger one day later acts as a retry if GitHub delays/drops the first run.
+on:
+  schedule:
+    - cron: '0 16 15 1 *'
+    - cron: '0 16 16 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  expire:
+    # A normal GitHub-hosted runner; environment matches the deploy job so it may deploy the expired page.
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check whether expiry time has passed
+        id: expiry
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime, os
+          expiry = datetime.datetime.fromisoformat('2027-01-16T00:00:00+08:00')
+          now = datetime.datetime.now(datetime.timezone.utc)
+          expired = now >= expiry
+          print('now =', now.isoformat(), '| expiry =', expiry.isoformat(), '| expired =', expired)
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+              f.write('expired=' + ('true' if expired else 'false') + '\n')
+          PY
+
+      - name: Expired notice (no longer contains exam content)
+        if: steps.expiry.outputs.expired == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf public
+          mkdir -p public
+          cat > public/index.html <<'HTML'
+          <!doctype html>
+          <html lang="zh-CN">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta name="robots" content="noindex,nofollow,noarchive">
+          <title>已销毁 · Site expired</title>
+          <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#081a2e;color:#eaf5ff;font-family:system-ui,"Microsoft YaHei",sans-serif;padding:24px;box-sizing:border-box}main{max-width:560px;text-align:center;line-height:1.8}h1{font-family:Georgia,serif;font-weight:400;font-size:2rem;margin:0 0 12px}p{color:#b7d8e8}</style>
+          </head>
+          <body><main><h1>This site has expired and was destroyed.</h1><p>本站已于 2027-01-16 00:00（北京时间）自动停止服务并销毁。<br>All exam content has been removed.</p></main></body>
+          </html>
+          HTML
+          : > public/.nojekyll
+          cp public/index.html public/home.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public
+          if ! git diff --cached --quiet; then
+            git commit -m "Destroy public exam site after expiry [skip ci]"
+            git push origin HEAD:main
+          fi
+
+      - name: Upload expired site artifact
+        if: steps.expiry.outputs.expired == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+      - name: Deploy expired site to GitHub Pages
+        id: deployment
+        if: steps.expiry.outputs.expired == 'true'
+        uses: actions/deploy-pages@v4
+
+      - name: Best-effort purge of reachable history (server-side takedown already completed above)
+        if: steps.expiry.outputs.expired == 'true'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          git checkout --orphan expired-clean
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          mkdir -p public
+          cat > public/index.html <<'HTML'
+          <!doctype html>
+          <html lang="zh-CN">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta name="robots" content="noindex,nofollow,noarchive">
+          <title>已销毁 · Site expired</title>
+          <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#081a2e;color:#eaf5ff;font-family:system-ui,"Microsoft YaHei",sans-serif;padding:24px;box-sizing:border-box}main{max-width:560px;text-align:center;line-height:1.8}h1{font-family:Georgia,serif;font-weight:400;font-size:2rem;margin:0 0 12px}p{color:#b7d8e8}</style>
+          </head>
+          <body><main><h1>This site has expired and was destroyed.</h1><p>本站已于 2027-01-16 00:00（北京时间）自动停止服务并销毁。</p></main></body>
+          </html>
+          HTML
+          : > public/.nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Expired: purge reachable history" || exit 0
+          git push --force origin HEAD:main
