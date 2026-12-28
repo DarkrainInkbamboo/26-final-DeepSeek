@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3b37">
+<meta name="description" content="DRS D1 互动诊断站：肾脏葡萄糖处理与口腔/唾液/食管，20 道单选 + Q41 十点自评。">
+<title>DRS D1 诊断站｜肾脏葡萄糖处理 × 口腔食管</title>
+<style>
+:root{
+  --ink:#15332f;--muted:#5d746e;--brand:#0e5a55;--brand2:#0b766b;--deep:#082f2c;
+  --mint:#e3f5ef;--mint2:#f1faf7;--line:#d8e8e2;--card:#ffffff;--bg:#f2f7f5;
+  --amber:#b7791f;--amber-bg:#fff7e8;--red:#b42318;--red-bg:#fff1ef;--ok:#087443;--ok-bg:#eaf8f1;
+  --shadow:0 12px 32px rgba(10,60,54,.09);--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#edf6f3 0,#f7fbfa 42%,#f1f7f5 100%);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;min-height:100vh}
+button,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.site-header{background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:.01em}
+.logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#e8fffb;font-weight:850;font-size:14px;box-shadow:0 4px 12px rgba(14,90,85,.25)}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.08em}
+.top-note{font-size:12px;color:var(--muted);text-align:right}
+.screen{display:none}
+.screen.active{display:block}
+body.exam-mode .site-header,body.exam-mode footer{display:none}
+.page{padding:26px 0 54px}
+
+/* start */
+.hero{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(circle at 88% 10%,rgba(126,242,222,.25) 0,transparent 35%),radial-gradient(circle at 10% 100%,rgba(37,161,146,.22) 0,transparent 36%),linear-gradient(135deg,#062d2a,#0c514b 56%,#097368);color:#f1fffb;padding:42px 42px 34px;box-shadow:0 22px 60px rgba(7,50,46,.25)}
+.hero:after{content:"";position:absolute;right:-90px;top:-80px;width:330px;height:330px;border-radius:50%;border:1px solid rgba(184,255,242,.16);box-shadow:0 0 0 34px rgba(184,255,242,.04),0 0 0 76px rgba(184,255,242,.03);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:750;letter-spacing:.14em;border:1px solid rgba(166,255,238,.46);border-radius:999px;padding:5px 11px;color:#b9f8ec;background:rgba(255,255,255,.05)}
+.hero h1{font-family:Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-weight:400;font-size:clamp(2.25rem,6vw,4.35rem);line-height:1.05;margin:22px 0 10px;letter-spacing:-.02em}
+.hero h1 span{color:#8ff0dd;font-style:italic}
+.hero-sub{font-size:clamp(1.1rem,2.8vw,1.42rem);font-weight:650;margin:0 0 12px;color:#e4fff9}
+.hero-note{max-width:760px;color:#c5e9e2;line-height:1.8;margin:0;font-size:.98rem}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:27px;padding-top:22px;border-top:1px solid rgba(192,255,244,.18)}
+.hero-stat b{display:block;font-size:1.55rem;color:#b9fff1;line-height:1.1;letter-spacing:-.01em}
+.hero-stat span{font-size:12px;color:#b5d9d2;letter-spacing:.03em}
+.start-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:18px;margin-top:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.panel h2{font-size:1.15rem;margin:0 0 12px;line-height:1.35}
+.panel h3{font-size:1rem;margin:0 0 9px}
+.panel-label{font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--brand2);margin-bottom:10px}
+.start-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:750;background:var(--brand);color:#fff;box-shadow:0 7px 18px rgba(14,90,85,.2);transition:transform .12s,background .12s}
+.btn:hover{background:#0a4a46;transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#0d6a62,#0b8a7c)}
+.btn.primary:hover{background:linear-gradient(135deg,#0b5d56,#087c70)}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid #bfdbd3;box-shadow:none}
+.btn.ghost:hover{background:var(--mint2)}
+.btn.small{padding:8px 12px;border-radius:9px;font-size:13px;box-shadow:none}
+.btn.amber{background:#fff4e5;color:#9a5b0a;border:1px solid #f0d6a7}
+.btn.danger{background:#fff1ef;color:var(--red);border:1px solid #f0c7c1}
+.checklist{list-style:none;padding:0;margin:0}
+.checklist li{position:relative;padding-left:24px;margin:8px 0;color:#3f5d56;font-size:.94rem}
+.checklist li:before{content:"✓";position:absolute;left:0;top:0;color:var(--brand2);font-weight:800}
+.topic-list{display:grid;gap:10px}
+.topic-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:#fbfefd}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.topic-row b{font-size:.94rem;display:block;line-height:1.3}
+.topic-row small{display:block;color:var(--muted);font-size:12px;line-height:1.55}
+.topic-row .count{margin-left:auto;flex:none;font-size:12px;font-weight:700;color:var(--brand);background:var(--mint);padding:2px 7px;border-radius:999px}
+.history-panel{margin-top:18px}
+.history-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.history-table th{font-size:11px;letter-spacing:.05em;color:var(--muted);font-weight:700;text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.history-table td{padding:10px 8px;border-bottom:1px solid #edf4f1;white-space:nowrap}
+.history-table tr:last-child td{border-bottom:0}
+.history-table td:first-child{font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 9px;font-size:11.5px;font-weight:750;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.warn{background:var(--amber-bg);color:var(--amber)}
+.pill.bad{background:var(--red-bg);color:var(--red)}
+.pill.neutral{background:#edf4f2;color:#47665f}
+.note-box{margin-top:18px;border:1px solid #d6e7e1;background:rgba(255,255,255,.65);border-radius:16px;padding:15px 18px;font-size:12.5px;line-height:1.8;color:#58736c}
+.note-box strong{color:#244c45}
+.empty{color:var(--muted);font-size:.93rem}
+
+/* exam */
+.exam-bar{position:sticky;top:0;z-index:30;background:rgba(244,250,248,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.exam-bar .wrap{min-height:74px;display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.bar-left{display:flex;align-items:center;gap:14px;min-width:190px;flex:1 1 250px}
+.bar-title{font-weight:800;font-size:.98rem;line-height:1.2}
+.bar-title small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;margin-top:2px}
+.progress-box{min-width:160px;flex:1 1 180px;max-width:310px}
+.progress-line{height:6px;background:#dbeae5;border-radius:999px;overflow:hidden;margin-bottom:4px}
+.progress-line i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),#23a998);border-radius:999px;transition:width .2s}
+.progress-text{font-size:11.5px;color:var(--muted)}
+.timer-box{display:flex;align-items:center;gap:9px;font-variant-numeric:tabular-nums;background:#fff;border:1px solid var(--line);border-radius:13px;padding:8px 13px;box-shadow:0 5px 15px rgba(15,60,55,.05)}
+.timer-box small{color:var(--muted);font-size:10.5px;letter-spacing:.08em;font-weight:700}
+#timer{font-size:1.34rem;font-weight:800;color:var(--brand);line-height:1.1}
+#timer.warn{color:var(--red);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.58}}
+.bar-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.exam-grid{display:grid;grid-template-columns:minmax(0,1fr) 282px;gap:18px;padding:22px 0 60px;align-items:start}
+.question-panel{padding:28px 30px 24px;min-height:520px;display:flex;flex-direction:column}
+.q-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:17px}
+.q-count{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--brand2)}
+.q-tags{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.tag{display:inline-flex;border-radius:999px;padding:4px 9px;font-size:11.5px;font-weight:700;background:var(--mint);color:var(--brand);white-space:nowrap}
+.tag.gray{background:#f0f4f3;color:#58736c}
+.mark-btn{border:1px solid #e6d4aa;background:#fffaf0;color:#99600f;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:750}
+.mark-btn.on{background:#ffe7b8;border-color:#e7bd67;color:#754400}
+.q-text{font-size:1.17rem;line-height:1.66;font-weight:700;margin:0 0 14px;letter-spacing:.005em}
+.q-trans{color:var(--muted);font-size:.92rem;margin:-4px 0 16px;line-height:1.7}
+.options{display:grid;gap:9px;margin-top:4px}
+.option{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fbfefd;border:1px solid var(--line);border-radius:13px;padding:13px 14px;color:var(--ink);line-height:1.55;transition:border-color .12s,background .12s,transform .12s}
+.option:hover{border-color:#8dcbc1;background:#f5fcf9}
+.option .letter{flex:none;width:27px;height:27px;border-radius:9px;background:#edf6f3;color:#41625a;display:grid;place-items:center;font-weight:800;font-size:12.5px;margin-top:-1px}
+.option .txt{flex:1}
+.option.selected{border-color:var(--brand2);background:#e9f8f3;box-shadow:0 0 0 2px rgba(11,118,107,.12)}
+.option.selected .letter{background:var(--brand2);color:#fff}
+.q41-prompt{background:#f5fbf9;border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin:5px 0 14px;font-size:.93rem;line-height:1.75;color:#2e514a;white-space:pre-line}
+.q41-prompt b{color:#143d37}
+.answer-area{width:100%;min-height:210px;resize:vertical;border:1px solid #c7ddd6;border-radius:14px;padding:14px 15px;background:#fff;color:var(--ink);line-height:1.65;outline:none;transition:border-color .12s,box-shadow .12s}
+.answer-area:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(11,118,107,.11)}
+.answer-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;margin-top:6px}
+.q-hint{margin-top:12px;color:var(--muted);font-size:12px}
+.q-nav{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:auto;padding-top:24px;flex-wrap:wrap}
+.q-nav .nav-right{display:flex;gap:9px;flex-wrap:wrap}
+.side{position:sticky;top:94px}
+.palette-card{padding:18px}
+.palette-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:11px}
+.palette-head b{font-size:.98rem}
+.palette-head span{font-size:11.5px;color:var(--muted)}
+.palette-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pal-btn{position:relative;border:1px solid #d9e8e3;background:#fff;border-radius:9px;padding:7px 0;font-size:12px;font-weight:700;color:#42635b;line-height:1.2}
+.pal-btn:hover{border-color:#8ccdc2}
+.pal-btn.answered{background:#e3f6ef;border-color:#a3dccf;color:#0b5b52}
+.pal-btn.marked:after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#e7a52b}
+.pal-btn.current{box-shadow:0 0 0 2px var(--brand2);border-color:var(--brand2)}
+.pal-btn.q41{grid-column:span 5;padding:8px 0;margin-top:1px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:13px;padding-top:11px;border-top:1px solid #edf4f1;color:var(--muted);font-size:10.8px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.legend .l1{background:#e3f6ef;border:1px solid #a3dccf}.legend .l2{background:#fff;border:1px solid #d9e8e3}.legend .l3{background:#e7a52b}
+.side-note{margin-top:11px;font-size:11px;color:var(--muted);line-height:1.7}
+.save-status{font-size:11px;color:var(--muted);white-space:nowrap}
+
+/* report */
+.report-hero{background:linear-gradient(135deg,#072f2c,#0d5e56 62%,#0b7a6e);color:#f1fffb;border-radius:26px;padding:30px 34px;box-shadow:0 20px 50px rgba(7,50,46,.22);display:flex;justify-content:space-between;gap:22px;align-items:center;flex-wrap:wrap}
+.report-hero .eyebrow{font-size:11px;letter-spacing:.15em;font-weight:800;color:#9deee0;margin-bottom:7px}
+.report-hero h1{font-family:Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;font-weight:400;font-size:clamp(2rem,4.5vw,3rem);line-height:1.1;margin:0 0 8px}
+.report-hero p{margin:0;color:#c2e7df;font-size:.94rem}
+.report-badge{background:rgba(255,255,255,.12);border:1px solid rgba(190,255,243,.35);border-radius:18px;padding:16px 22px;text-align:center;min-width:165px}
+.report-badge b{display:block;font-size:2.25rem;line-height:1.05;color:#a9fff0}
+.report-badge span{font-size:11px;color:#c6e7df;letter-spacing:.05em}
+.score-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:17px}
+.score-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px 18px;box-shadow:var(--shadow)}
+.score-card small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.05em;margin-bottom:5px}
+.score-card b{font-size:1.85rem;line-height:1.1;color:var(--brand);letter-spacing:-.02em}
+.score-card b em{font-style:normal;font-size:.8rem;font-weight:650;color:var(--muted);letter-spacing:0}
+.score-card .sub{font-size:11.5px;color:var(--muted);margin-top:4px}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;align-items:start}
+.report-section{margin-top:18px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.section-head h2{font-size:1.18rem;margin:0}
+.section-head span{font-size:12px;color:var(--muted)}
+.topic-bars{display:grid;gap:13px}
+.topic-bar-row{display:grid;grid-template-columns:minmax(150px,1.2fr) 2fr auto;gap:13px;align-items:center}
+.topic-name b{display:block;font-size:.92rem;line-height:1.3}
+.topic-name small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.bar-track{height:9px;background:#e7f1ee;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;min-width:3px}
+.bar-red{background:linear-gradient(90deg,#d65c4b,#e77766)}.bar-amber{background:linear-gradient(90deg,#d9982b,#efb94f)}.bar-green{background:linear-gradient(90deg,#0f8b78,#32b8a2)}
+.topic-score{font-weight:800;font-size:.9rem;color:#2c554c;white-space:nowrap}
+.advice-box{border-left:4px solid var(--brand2);background:#eef9f5;border-radius:0 14px 14px 0;padding:14px 16px;font-size:.92rem;line-height:1.75;color:#234b43}
+.advice-box ul{margin:7px 0 0;padding-left:19px}
+.advice-box li{margin:4px 0}
+.self-wrap{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.answer-quote{background:#f7fbfa;border:1px solid var(--line);border-radius:13px;padding:13px 14px;font-size:.88rem;line-height:1.72;white-space:pre-wrap;min-height:112px;max-height:230px;overflow:auto;color:#355850}
+.self-list{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.self-item{display:flex;gap:9px;align-items:flex-start;border:1px solid #e1ece8;border-radius:11px;padding:8px 10px;font-size:.85rem;line-height:1.55;background:#fff;cursor:pointer}
+.self-item:hover{background:#f7fcfa}
+.self-item input{margin-top:4px;accent-color:var(--brand2);flex:none;width:16px;height:16px}
+.self-item .pts{margin-left:auto;flex:none;font-size:11px;font-weight:800;color:var(--brand);background:var(--mint);border-radius:999px;padding:1px 6px;height:fit-content}
+.self-score-line{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;font-size:.85rem;color:var(--muted)}
+.self-score-line b{font-size:1.55rem;color:var(--brand);line-height:1}
+details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:0;overflow:hidden}
+details+details{margin-top:9px}
+details summary{cursor:pointer;padding:12px 15px;font-weight:700;font-size:.9rem;color:#2e514a;list-style:none;display:flex;align-items:center;gap:8px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"＋";font-weight:500;color:var(--brand2);font-size:1rem;line-height:1}
+details[open] summary:before{content:"－"}
+details .details-body{padding:0 15px 14px;border-top:1px solid #edf4f1;padding-top:12px;font-size:.89rem;line-height:1.74;color:#31554d}
+.model-list{margin:6px 0 0;padding-left:19px}
+.model-list li{margin:4px 0}
+.review-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filter-btn{border:1px solid #cfe2dc;border-radius:999px;background:#fff;color:#3f655c;padding:6px 12px;font-size:12px;font-weight:700}
+.filter-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.review-item{margin-top:10px;border-left:4px solid #e7c4bd;border-radius:11px;background:#fff;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.review-item.good{border-left-color:#9bd6c6}
+.review-item summary{font-size:.9rem;padding:11px 14px}
+.review-q{font-weight:700;margin:0 0 9px;line-height:1.62;color:#1b3d37}
+.review-opt{display:flex;gap:8px;padding:7px 9px;border-radius:8px;margin:4px 0;font-size:.86rem;line-height:1.55;background:#f9fcfb;border:1px solid #edf3f0}
+.review-opt.correct{background:#eaf8f1;border-color:#b8e3d4;color:#08543f;font-weight:650}
+.review-opt.wrong{background:#fff1ef;border-color:#f0c7c1;color:#8d2418;text-decoration:line-through;text-decoration-color:rgba(141,36,24,.35)}
+.review-opt .ol{font-weight:800;flex:none}
+.review-exp{margin-top:9px;background:#f4faf8;border-radius:9px;padding:10px 12px;font-size:.86rem;line-height:1.72;color:#2d554b}
+.review-src{font-size:11px;color:var(--muted);margin-top:5px}
+.report-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.footer-note{margin-top:28px;color:#6f8880;font-size:11.5px;line-height:1.8;text-align:center}
+footer{padding:29px 0 38px;color:#6a827c;font-size:11.5px;text-align:center;line-height:1.8}
+#toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,16px);background:#0e3e39;color:#f1fffb;border-radius:999px;padding:10px 16px;font-size:12.5px;box-shadow:0 10px 28px rgba(5,40,36,.28);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.expired-note{border:1px solid #f0d6a7;background:#fff8ec;border-radius:14px;padding:12px 14px;color:#8a5a14;font-size:.9rem;margin-bottom:12px}
+@media(max-width:900px){
+  .start-grid,.report-grid,.self-wrap{grid-template-columns:1fr}
+  .exam-grid{grid-template-columns:1fr;gap:12px;padding-top:14px}
+  .side{position:static;order:-1}
+  .palette-card{padding:13px 14px}
+  .palette-grid{grid-template-columns:repeat(10,1fr)}
+  .pal-btn.q41{grid-column:span 10}
+  .side-note{display:none}
+  .question-panel{padding:20px 18px 18px;min-height:0}
+  .score-cards{grid-template-columns:repeat(2,1fr)}
+  .report-hero{padding:24px 22px}
+  .hero{padding:30px 24px 26px;border-radius:22px}
+}
+@media(max-width:560px){
+  .wrap{padding:0 13px}
+  .site-header .wrap{height:58px}
+  .top-note{display:none}
+  .page{padding-top:14px}
+  .hero-stats{gap:16px 22px}
+  .hero-stat b{font-size:1.3rem}
+  .panel{padding:18px}
+  .exam-bar .wrap{gap:9px;min-height:0;padding:8px 0}
+  .bar-left{flex:1 1 100%;gap:10px;align-items:center}
+  .progress-box{max-width:none}
+  .bar-right{margin-left:auto}
+  .bar-right .btn{padding:9px 12px;font-size:13px}
+  .timer-box{margin-left:auto;padding:7px 10px}
+  #timer{font-size:1.15rem}
+  .bar-title{font-size:.9rem}
+  .bar-title small{display:none}
+  .palette-grid{grid-template-columns:repeat(7,1fr)}
+  .pal-btn.q41{grid-column:span 7}
+  .q-text{font-size:1.06rem}
+  .q-top{display:block}
+  .q-tags{justify-content:flex-start;margin-top:7px}
+  .score-cards{gap:8px}
+  .score-card{padding:15px 13px}
+  .score-card b{font-size:1.55rem}
+  .report-hero{gap:17px}
+  .report-badge{width:100%;display:flex;align-items:baseline;gap:12px;justify-content:center;padding:10px 14px}
+  .report-badge b{font-size:1.8rem}
+  .topic-bar-row{grid-template-columns:1fr auto;gap:6px 10px}
+  .bar-track{grid-column:1 / -1;grid-row:2}
+  .topic-score{grid-column:2;grid-row:1}
+}
+@media print{
+  body{background:#fff}
+  .site-header,.screen:not(#screen-report),.report-actions,.footer-note,footer,#toast{display:none!important}
+  #screen-report{display:block!important}
+  .page{padding:0}
+  .panel,.score-card,.report-hero{box-shadow:none}
+  .report-hero{background:#0b4e48!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  details{break-inside:avoid}
+  details .details-body{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand"><span class="logo">D1</span><span>DRS 诊断站<small>Digestive &amp; Renal System · PHA0019</small></span></div>
+    <div class="top-note">白烛旧站重制 · 鲸鲸小队 2026-12-28</div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ START ============ -->
+  <section id="screen-start" class="screen active">
+    <div class="wrap page">
+      <div class="hero">
+        <div class="hero-badge">D1 · 闭卷摸底 · 30 MIN</div>
+        <h1>DRS <span>D1</span> 诊断站</h1>
+        <p class="hero-sub">肾脏葡萄糖处理 × 口腔 / 唾液 / 食管</p>
+        <p class="hero-note">基于你 12 月 28 日 Mock DRS Assessment 的错题分布定制。先用 30 分钟摸清 D1 两个高价值模块的底，再按报告回炉，不做“看完笔记以为自己会了”的假冲刺。</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>20</b><span>道单选 · 自动评分</span></div>
+          <div class="hero-stat"><b>10</b><span>分 Q41 自评</span></div>
+          <div class="hero-stat"><b>4</b><span>个诊断维度</span></div>
+          <div class="hero-stat"><b>30:00</b><span>倒计时 · 自动保存</span></div>
+        </div>
+      </div>
+
+      <div class="start-grid">
+        <div class="panel">
+          <div id="startAction" class="start-actions"></div>
+          <h2>这一轮怎么用</h2>
+          <ul class="checklist">
+            <li><b>闭卷。</b>先不翻笔记和计划；拿草稿纸写关键词，像在考场一样。</li>
+            <li><b>30 分钟。</b>20 道单选约 20 分钟，Q41 约 10 分钟；到点自动提交。</li>
+            <li><b>自动保存。</b>刷新或误关会恢复进度；答案只存当前浏览器。</li>
+            <li><b>交卷才看解析。</b>交卷先出客观分与维度条，再按 10 个得分点自评 Q41。</li>
+          </ul>
+          <p class="empty" style="margin:14px 0 0">上次的作答与本次互不覆盖；重测会保留历史，方便看“学完有没有涨”。</p>
+        </div>
+        <div class="panel">
+          <div class="panel-label">本场考察范围</div>
+          <div class="topic-list">
+            <div class="topic-row"><i class="dot" style="background:#168b7b"></i><div><b>肾糖重吸收与转运体</b><small>SGLT2/GLUT2、SGLT1/GLUT1、钠钾 ATP 酶、SGLT2 抑制剂</small></div><span class="count">6 题</span></div>
+            <div class="topic-row"><i class="dot" style="background:#4a79b8"></i><div><b>Tm、肾阈值与尿糖</b><small>Tm 定义与数值、肾阈值、滤过负荷超 Tm 的尿糖机制</small></div><span class="count">4 题</span></div>
+            <div class="topic-row"><i class="dot" style="background:#d08a2c"></i><div><b>唾液腺与唾液</b><small>三腺性质、腺泡 vs 导管、黏蛋白、味觉依赖溶解</small></div><span class="count">4 题</span></div>
+            <div class="topic-row"><i class="dot" style="background:#8b6bb5"></i><div><b>食管、吞咽与 GORD</b><small>三段肌层、推进/清除、24h pH、贲门失弛缓、测压/内镜</small></div><span class="count">6 题</span></div>
+          </div>
+          <div class="note-box" style="margin-top:14px"><strong>和模考的连接：</strong>模考里口腔/唾液/食管 5 道单选错了 4 道（Q1、2、21、22），Q41 只写片段；另有 Q24（肠 GLUT2）同链错题。本场用同型变式测 D1 的肾糖重吸收与口腔/食管基础，先测会不会，再回炉。</div>
+        </div>
+      </div>
+
+      <div class="panel history-panel" id="historyPanel" hidden>
+        <div class="panel-label">你的本地记录</div>
+        <div style="overflow-x:auto"><table class="history-table" id="historyTable"></table></div>
+      </div>
+
+      <div class="note-box">
+        <strong>说明：</strong>本页是训练诊断，不是学校官方考试，也不押真题。题目与解析依据 DRS 笔记（L2、L13、SGT、SGT1 等）编写；交卷前界面不显示答案，但静态网页的源码中可以看到答案与解析，请独立完成后查看。数据只保存在本机浏览器（localStorage），不上传任何服务器。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXAM ============ -->
+  <section id="screen-exam" class="screen">
+    <div class="exam-bar">
+      <div class="wrap">
+        <div class="bar-left">
+          <div class="bar-title">D1 诊断卷<small>闭卷 · 30 分钟</small></div>
+          <div class="progress-box"><div class="progress-line"><i id="progressFill"></i></div><div class="progress-text" id="progressText">已答 0 / 20 道单选</div></div>
+        </div>
+        <div class="timer-box"><small>TIME LEFT</small><span id="timer">30:00</span></div>
+        <div class="bar-right">
+          <span class="save-status" id="saveStatus">已自动保存</span>
+          <button type="button" class="btn ghost small" id="restartBtn">重开</button>
+          <button type="button" class="btn primary small" id="submitTop">交卷</button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap exam-grid">
+      <main class="panel question-panel" id="questionPanel"></main>
+      <aside class="side">
+        <div class="panel palette-card">
+          <div class="palette-head"><b>答题卡</b><span id="paletteSummary">0 / 20</span></div>
+          <div class="palette-grid" id="paletteGrid"></div>
+          <div class="legend"><span><i class="l1"></i>已答</span><span><i class="l2"></i>未答</span><span><i class="l3"></i>标记</span></div>
+          <div class="side-note">点题号可跳题。标记题交卷前再回看；Q41 写在最后一页。</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ REPORT ============ -->
+  <section id="screen-report" class="screen">
+    <div class="wrap page">
+      <div class="report-hero">
+        <div>
+          <div class="eyebrow">D1 DIAGNOSTIC REPORT</div>
+          <h1>D1 诊断报告</h1>
+          <p id="reportMeta"></p>
+        </div>
+        <div class="report-badge"><b id="badgeScore">—</b><span>客观题 · 20 分</span></div>
+      </div>
+      <div id="reportBody"></div>
+      <div class="report-actions">
+        <button type="button" class="btn primary" id="retakeBtn">再测一次（保留历史）</button>
+        <button type="button" class="btn ghost" id="homeBtn">返回首页</button>
+        <button type="button" class="btn ghost" id="printBtn">打印 / 保存为 PDF</button>
+      </div>
+      <div class="footer-note">DRS D1 诊断站 · 基于 2026-12-28 模考薄弱点重制 · 训练用，不是官方成绩</div>
+    </div>
+  </section>
+</main>
+
+<footer>站点框架继承自白烛的 DRS 练习站，题库与界面由鲸鲸小队为 2026-12-28 D1 重制。<br>仅供个人备考练习；独立完成后查看答案与解析。</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+const STORAGE_KEY = 'drs.d1.v1';
+const EXAM_SECONDS = 30 * 60;
+
+const TOPICS = {
+  pct: {label:'肾糖重吸收与转运体', short:'SGLT/GLUT 与转运体位置', color:'#168b7b', bar:'bar-green'},
+  tm: {label:'Tm、肾阈值与尿糖', short:'定义、数值、滤过负荷', color:'#4a79b8', bar:'bar-amber'},
+  saliva: {label:'唾液腺与唾液', short:'腺泡/导管、黏蛋白、味觉', color:'#d08a2c', bar:'bar-amber'},
+  esophagus: {label:'食管、吞咽与 GORD', short:'肌层、推进、贲门失弛缓', color:'#8b6bb5', bar:'bar-green'}
+};
+
+const QUESTIONS = [
+  {id:1, topic:'pct', q:'肾脏近端小管早段（early PCT）顶膜上，把葡萄糖和钠一起带入细胞的主要转运体是：', options:['SGLT2','GLUT2','SGLT1','GLUT1'], ans:0, exp:'早段 PCT 顶膜以 SGLT2 为主（高容量、低亲和力）；它利用钠梯度把葡萄糖同向带入细胞，属于继发性主动转运。', src:'L13 §3.3；SGT §4.1'},
+  {id:2, topic:'pct', q:'在近端小管早段，葡萄糖经顶膜转运体进入细胞后，主要通过哪个转运体离开细胞、进入管周毛细血管？', options:['SGLT2','GLUT2','SGLT1','钠钾 ATP 酶'], ans:1, exp:'基底侧膜 GLUT2 以易化扩散把葡萄糖顺浓度梯度运出细胞；GLUT 不直接消耗 ATP。', src:'L13 §3.3；SGT §4.1'},
+  {id:3, topic:'pct', q:'关于近端小管葡萄糖重吸收的节段与转运体配对，哪项正确？', options:['早段 PCT：SGLT1 + GLUT1；晚段 PCT：SGLT2 + GLUT2','早段 PCT：SGLT2 + GLUT2；晚段 PCT：SGLT1 + GLUT1','早段 PCT：SGLT2 + GLUT1；晚段 PCT：SGLT1 + GLUT2','全段 PCT：SGLT2 + GLUT5'], ans:1, exp:'早段 SGLT2/GLUT2 负责大部分“粗收”，晚段 SGLT1/GLUT1 收尾；正常滤过的葡萄糖约 100% 被重吸收，约 98% 在 PCT。', src:'L13 §3.3；SGT §4.1'},
+  {id:4, topic:'pct', q:'某降糖药抑制近端小管早段顶膜 SGLT2。最符合该药机制和效果的组合是：', options:['抑制顶膜 SGLT2 → 减少葡萄糖重吸收 → 尿糖增加、血糖下降','抑制基底侧 GLUT2 → 减少葡萄糖进入细胞 → 尿糖增加','抑制晚段 SGLT1 → 葡萄糖重吸收完全停止','激动钠钾 ATP 酶 → 减少钠梯度 → 减少葡萄糖重吸收'], ans:0, exp:'SGLT2 抑制剂阻断早段 PCT 顶膜 SGLT2，降低肾阈值，使部分葡萄糖随尿排出；它不阻断基底侧 GLUT2。', src:'L13 §3.3；SGT §5.3'},
+  {id:5, topic:'pct', q:'关于 SGLT2 与 SGLT1 的特点，哪项正确？', options:['SGLT2 低容量、高亲和力；SGLT1 高容量、低亲和力','SGLT2 高容量、低亲和力；SGLT1 低容量、高亲和力','两者都在基底侧膜，均属易化扩散','SGLT1 只在集合管表达，负责全部葡萄糖重吸收'], ans:1, exp:'SGLT2 高容量低亲和，负责早段大部分回收；SGLT1 低容量高亲和，在晚段扫尾；二者均在顶膜且为继发性主动转运。', src:'L13 §3.3'},
+  {id:6, topic:'pct', q:'维持近端小管细胞内低钠、从而为 SGLT2 提供钠梯度的关键泵是：', options:['顶膜 GLUT2','基底侧钠钾 ATP 酶','顶膜 SGLT1','细胞内碳酸酐酶'], ans:1, exp:'钠钾 ATP 酶消耗 ATP，将钠泵出、钾泵入，维持低胞内钠；SGLT2 本身不直接水解 ATP，而是利用钠梯度。', src:'L13 §2.2、§3.3'},
+  {id:7, topic:'tm', q:'葡萄糖转运极限（Tm）的准确含义是：', options:['尿中开始出现葡萄糖时的血浆葡萄糖浓度','血糖正常时滤过的葡萄糖总量','肾小管转运体饱和时，单位时间内能重吸收葡萄糖的最大速率','肾小球每分钟滤过的血浆体积'], ans:2, exp:'Tm 描述“转运体饱和后的最大转运速率”，单位是量/时间（如 mg/min）；尿中开始出现葡萄糖的血浆浓度是肾阈值，二者不同。', src:'SGT §5.1–5.3；L13 §3.3'},
+  {id:8, topic:'tm', q:'按 DRS 笔记，葡萄糖的 Tm 约为：', options:['125 mL/min','180–200 mg/dL','300 mg/dL','375 mg/min'], ans:3, exp:'笔记 SGT §5.1 给葡萄糖 Tm 约 375 mg/min；125 mL/min 是 GFR 约值，180–200 mg/dL 是实际肾阈值，300 mg/dL 是按 Tm/GFR 算出的理想阈值。', src:'SGT §5.1、§5.3'},
+  {id:9, topic:'tm', q:'下列哪项最准确地描述葡萄糖的肾阈值？', options:['血浆葡萄糖浓度达到约 180–200 mg/dL 时，尿中开始出现葡萄糖','血浆葡萄糖浓度达到约 375 mg/min 时，尿中开始出现葡萄糖','肾小球滤过葡萄糖达到约 125 mg/dL 时，尿中开始出现葡萄糖','肾小管重吸收葡萄糖达到约 300 mL/min 时，尿中开始出现葡萄糖'], ans:0, exp:'肾阈值是“尿中开始出现葡萄糖时的血浆葡萄糖浓度”，笔记给出实际约 180–200 mg/dL（约 10 mmol/L）；300 mg/dL 是理想计算阈值。', src:'SGT §5.3；L13 §3.3'},
+  {id:10, topic:'tm', q:'糖尿病患者血浆葡萄糖为 320 mg/dL，GFR 约 125 mL/min。下列哪项最能解释其尿糖阳性？', options:['血糖超过肾阈值，但滤过负荷仍低于 Tm，故葡萄糖全部漏出','血浆葡萄糖 3.2 mg/mL 乘以 GFR 约 125 mL/min，滤过负荷约 400 mg/min，超过 Tm 约 375 mg/min；多余葡萄糖留在管腔','近端小管分泌葡萄糖增加，超过重吸收能力','肾小球完全不能滤过葡萄糖，血浆葡萄糖从尿液排出'], ans:1, exp:'300 mg/dL 时滤过负荷约 375 mg/min（理想阈值）；320 mg/dL 时约 400 mg/min，超过 Tm，SGLT2 饱和，未被重吸收的葡萄糖形成尿糖，并可产生渗透性利尿。', src:'SGT §5.3；L13 §3.3'},
+  {id:11, topic:'saliva', q:'关于三大唾液腺的分泌性质，哪项正确？', options:['腮腺以浆液性腺泡为主，分泌富酶的水样唾液','腮腺以黏液性腺泡为主，分泌黏稠唾液','舌下腺以浆液性腺泡为主，下颌下腺只分泌黏液','三大唾液腺都不含淀粉酶'], ans:0, exp:'腮腺为纯浆液性腺、富含 α-淀粉酶；下颌下腺为混合性（浆液为主），舌下腺以黏液性为主。', src:'L2 §4.3–4.4'},
+  {id:12, topic:'saliva', q:'唾液导管细胞对唾液最终成分的主要贡献是：', options:['产生大部分唾液淀粉酶和黏蛋白','重吸收钠和氯，分泌钾和碳酸氢根，使唾液低渗、偏碱','只分泌水分，不改变离子组成','分泌盐酸，激活唾液淀粉酶'], ans:1, exp:'腺泡产初级唾液和酶/黏蛋白；导管细胞重吸收钠、氯，分泌钾和碳酸氢根，且相对不透水，最终唾液低渗、含碳酸氢盐。', src:'L2 §4.4–4.6'},
+  {id:13, topic:'saliva', q:'下列哪项最能解释唾液减少时味觉下降？', options:['唾液直接合成味觉受体','唾液中的淀粉酶把味觉物质分解','唾液减少导致溶解并运送至味觉受体的味物质减少','唾液抑制舌咽神经传导'], ans:2, exp:'味觉依赖溶解：食物中的味物质需先溶解在唾液中，才能到达味觉受体；口干时这一运输受影响。', src:'L2 §4.2、§4.7'},
+  {id:14, topic:'saliva', q:'干食在口腔中能形成内聚食团，主要依赖唾液的哪种作用？', options:['黏蛋白的润滑和黏合','唾液淀粉酶水解淀粉','舌脂肪酶水解脂肪','碳酸氢根中和胃酸'], ans:0, exp:'唾液黏蛋白提供润滑并帮助食团内聚，是干食成团的关键；淀粉酶和舌脂肪酶主要参与消化。', src:'L2 §4.1–4.2'},
+  {id:15, topic:'esophagus', q:'食管上 1/3、中 1/3、下 1/3 的肌层类型依次主要是：', options:['平滑肌 → 混合 → 骨骼肌','骨骼肌 → 平滑肌 → 混合','骨骼肌 → 混合 → 平滑肌','混合 → 骨骼肌 → 平滑肌'], ans:2, exp:'上 1/3 主要为横纹肌（骨骼肌），中 1/3 为混合过渡区，下 1/3 主要为平滑肌。', src:'L2 §5.1'},
+  {id:16, topic:'esophagus', q:'食管的正常主要功能是：', options:['分泌大量消化酶，完成蛋白质消化','通过蠕动推进食团，并清除食管内容物；黏液润滑保护','吸收大部分水和电解质','储存胆汁并在餐后收缩'], ans:1, exp:'食管是肌性运输管道，功能为推进和清除（原发/继发蠕动），并分泌黏液润滑保护；消化酶/吸收不是其主要功能。', src:'L2 §5.1–5.2'},
+  {id:17, topic:'esophagus', q:'哪项检查能直接记录 24 小时食管酸暴露？', options:['食管活检','24 小时食管 pH 监测','食管测压','血清淀粉酶'], ans:1, exp:'24 小时 pH 监测直接记录酸暴露时间/反流事件；活检看黏膜形态（食管炎、Barrett），不量化酸暴露。', src:'L2 §5.7'},
+  {id:18, topic:'esophagus', q:'贲门失弛缓最核心的病理生理改变是：', options:['食管下括约肌张力过低，胃酸反流','食管体部蠕动增强，LES 提前开放','食管下段肌间神经丛抑制性神经元变性，导致蠕动受损及 LES 不能松弛','食管鳞状上皮被柱状上皮替代'], ans:2, exp:'贲门失弛缓：食管下段肌间神经丛神经元变性→蠕动受损/消失 + 吞咽时 LES 不能松弛；不是单纯酸反流，也不是 Barrett 化生。（抑制性 NO/VIP 神经元为补充口径，笔记原文只写肌间神经元变性。）', src:'L2 §5.10'},
+  {id:19, topic:'esophagus', q:'一位吞咽困难患者做食管测压，最符合贲门失弛缓的表现是：', options:['蠕动增强，LES 松弛完全，静息压正常','蠕动消失/减弱，LES 吞咽时松弛不全，静息 LES 压可升高','食管上括约肌完全松弛，近端食管无蠕动','仅在吞咽固体时梗阻，液体通过正常'], ans:1, exp:'测压典型：食管体部蠕动消失、LES 松弛不全、静息 LES 压可升高（笔记 >45 mmHg）；贲门失弛缓通常固体和液体都困难。', src:'L2 §5.10'},
+  {id:20, topic:'esophagus', q:'一位 62 岁患者出现进行性吞咽困难、反流和体重下降，钡餐提示食管扩张、远端变细。为排除胃食管交界肿瘤（假性贲门失弛缓），最应做的检查是：', options:['食管测压','内镜/胃镜','24 小时 pH 监测','食管滴酸试验'], ans:1, exp:'内镜用于直视并活检，排除胃食管交界肿瘤，尤其 >60 岁患者；测压用于评估动力，钡餐看形态。', src:'L2 §5.10'}
+];
+
+const Q41_ITEMS = [
+  {text:'Tm 定义：转运体饱和时，单位时间内能重吸收葡萄糖的最大速率', mark:1},
+  {text:'Tm 数值与单位：约 375 mg/min', mark:1},
+  {text:'肾阈值定义：尿中开始出现葡萄糖时的血浆葡萄糖浓度', mark:1},
+  {text:'肾阈值数值：约 180–200 mg/dL（约 10 mmol/L）', mark:1},
+  {text:'顶膜 SGLT2：早段 PCT 顶膜的主要葡萄糖转运体', mark:1},
+  {text:'SGLT2 机制：继发性主动转运，利用钠梯度把钠与葡萄糖同向带入细胞', mark:1},
+  {text:'基底侧 GLUT2：易化扩散，把葡萄糖运出细胞进入管周毛细血管', mark:1},
+  {text:'基底侧钠钾 ATP 酶：维持低胞内钠，为 SGLT2 提供钠梯度', mark:1},
+  {text:'Q41(3)：血浆 320 mg/dL → 滤过负荷约 400 mg/min > Tm 约 375 mg/min，转运体饱和，葡萄糖留在管腔 → 尿糖（可写渗透性利尿）', mark:1},
+  {text:'Q41(4)：SGLT2 是合适靶点；SGLT2 抑制剂减少重吸收、增加尿糖、降低血糖', mark:1}
+];
+
+// ---------- utilities ----------
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function pad2(n){return String(n).padStart(2,'0');}
+function fmtClock(sec){ sec=Math.max(0,Math.floor(sec)); return pad2(Math.floor(sec/60))+':'+pad2(sec%60); }
+function fmtDate(ms){ const d=new Date(ms); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes()); }
+function fmtDuration(sec){ sec=Math.max(0,Math.round(sec)); const m=Math.floor(sec/60); const s=sec%60; return m+' 分 '+pad2(s)+' 秒'; }
+function letter(i){ return 'ABCD'[i] || '?'; }
+
+let toastTimer=null;
+function toast(msg){
+  const el=$('#toast'); if(!el) return; el.textContent=msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
+}
+
+// ---------- store ----------
+let memoryStore = {state:null, history:[]};
+let storageOK = true;
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){ const obj=JSON.parse(raw); if(obj && typeof obj==='object') return {state:obj.state||null, history:Array.isArray(obj.history)?obj.history:[]}; }
+  }catch(e){ storageOK=false; }
+  return {state:null, history:[]};
+}
+function saveStore(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); }
+  catch(e){ storageOK=false; memoryStore=store; }
+}
+let store = loadStore();
+let state = store.state;
+
+// ---------- state helpers ----------
+function isAnswered(q){ return !!state && state.answers && Object.prototype.hasOwnProperty.call(state.answers, q.id); }
+function answeredMCQ(){ return QUESTIONS.filter(isAnswered).length; }
+function q41Filled(){ return !!(state && state.q41 && state.q41.trim().length>0); }
+function selfScore(){
+  let n=0; Q41_ITEMS.forEach((it,i)=>{ if(state && state.selfChecks && state.selfChecks[i]) n+=it.mark; }); return n;
+}
+function computeResult(){
+  const res={obj:0, topics:{}, self:selfScore()};
+  Object.keys(TOPICS).forEach(k=>{res.topics[k]={got:0,total:0};});
+  QUESTIONS.forEach(q=>{ res.topics[q.topic].total++; if(state.answers[q.id]===q.ans){res.obj++; res.topics[q.topic].got++;} });
+  res.combined = res.obj + res.self;
+  return res;
+}
+function recordHistory(){
+  if(!state || state.status!=='submitted') return;
+  const r=computeResult();
+  const entry={
+    attemptId: state.attemptId, at: state.submittedAt || Date.now(), objective: r.obj, total: 20,
+    q41Self: r.self, q41Total: 10, combined: r.combined, combinedTotal: 30,
+    timeUsedSec: Math.max(0, Math.min(EXAM_SECONDS, Math.round((state.submittedAt - state.startedAt)/1000))),
+    expired: !!state.timeExpired,
+    topicGot: Object.fromEntries(Object.keys(TOPICS).map(k=>[k, r.topics[k].got]))
+  };
+  const idx = store.history.findIndex(h=>h.attemptId===state.attemptId);
+  if(idx>=0) store.history[idx]=entry; else store.history.push(entry);
+  if(store.history.length>8) store.history = store.history.slice(-8);
+  saveStore();
+}
+
+// ---------- screens ----------
+function showScreen(name){
+  ['start','exam','report'].forEach(n=>{ const el=$('#screen-'+n); if(el) el.classList.toggle('active', n===name); });
+  document.body.classList.toggle('exam-mode', name==='exam');
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+}
+function goHome(){
+  clearInterval(timerHandle);
+  if(state && state.status==='active'){ /* keep active; do not discard */ }
+  showScreen('start'); renderStart();
+}
+
+// ---------- start screen ----------
+function historyTable(){
+  if(!store.history.length){ $('#historyPanel').hidden=true; return; }
+  $('#historyPanel').hidden=false;
+  const rows = store.history.slice().reverse().map(h=>{
+    const low = lowestTopic(h.topicGot);
+    const full = Object.keys(TOPICS).every(k=>h.topicGot && h.topicGot[k]===QUESTIONS.filter(q=>q.topic===k).length);
+    const weakLabel = full ? '四维全满' : (TOPICS[low.key].label+' '+low.got+'/'+low.total);
+    return `<tr><td>${fmtDate(h.at)}</td><td><b>${h.objective}</b> / ${h.total}</td><td>${h.q41Self} / ${h.q41Total}</td><td><b>${h.combined}</b> / ${h.combinedTotal}</td><td>${Math.floor(h.timeUsedSec/60)}:${pad2(h.timeUsedSec%60)}</td><td><span class="pill neutral">${esc(weakLabel)}</span></td></tr>`;
+  }).join('');
+  $('#historyTable').innerHTML = '<thead><tr><th>时间</th><th>客观</th><th>Q41 自评</th><th>综合</th><th>用时</th><th>最弱维度</th></tr></thead><tbody>'+rows+'</tbody>';
+}
+function lowestTopic(topicGot){
+  let key=null, got=Infinity, total=0;
+  Object.keys(TOPICS).forEach(k=>{
+    const g = (topicGot && Number.isFinite(topicGot[k])) ? topicGot[k] : 0;
+    const t = QUESTIONS.filter(q=>q.topic===k).length;
+    if(g < got){ got=g; key=k; total=t; }
+  });
+  return {key:key, got:got, total:total};
+}
+function renderStart(){
+  const action = $('#startAction');
+  if(state && state.status==='active'){
+    action.innerHTML = '<button type="button" class="btn primary" data-a="resume">继续上次答题</button><button type="button" class="btn ghost" data-a="new">重新开始</button>';
+  }else if(state && state.status==='submitted'){
+    action.innerHTML = '<button type="button" class="btn primary" data-a="report">查看上次报告</button><button type="button" class="btn ghost" data-a="new">再测一次</button>';
+  }else{
+    action.innerHTML = '<button type="button" class="btn primary" data-a="new">开始 30 分钟诊断 →</button>';
+  }
+  historyTable();
+}
+$('#startAction').addEventListener('click', e=>{
+  const btn=e.target.closest('[data-a]'); if(!btn) return;
+  const a=btn.getAttribute('data-a');
+  if(a==='new') newAttempt();
+  else if(a==='resume'){ showScreen('exam'); renderQuestion(); startTimer(); }
+  else if(a==='report'){ showScreen('report'); renderReport(); }
+});
+
+// ---------- attempt lifecycle ----------
+function newAttempt(force){
+  if(state && state.status==='active' && !force){
+    if(!confirm('当前有一轮还没交卷。重新开始会清空这一轮的作答（历史成绩不受影响）。继续？')) return;
+  }
+  state = {
+    status:'active', attemptId: Date.now(), startedAt: Date.now(), deadline: Date.now()+EXAM_SECONDS*1000,
+    current: 0, answers:{}, marks:{}, q41:'', selfChecks: Array(Q41_ITEMS.length).fill(false),
+    submittedAt:null, timeExpired:false
+  };
+  store.state=state; saveStore();
+  showScreen('exam'); renderQuestion(); startTimer();
+  toast('开始计时：30 分钟，闭卷作答');
+}
+let timerHandle=null;
+function startTimer(){
+  clearInterval(timerHandle);
+  tick();
+  timerHandle=setInterval(tick, 500);
+}
+function tick(){
+  if(!state || state.status!=='active'){ clearInterval(timerHandle); return; }
+  const left = Math.max(0, Math.ceil((state.deadline - Date.now())/1000));
+  const t=$('#timer');
+  if(t){ t.textContent = fmtClock(left); t.classList.toggle('warn', left<=300); }
+  if(left<=0){ finishExam(true); }
+}
+function submitManual(){
+  if(!state || state.status!=='active') return;
+  const un = 20 - answeredMCQ();
+  const notes=[];
+  if(un>0) notes.push(un+' 道单选未答');
+  if(!q41Filled()) notes.push('Q41 未写');
+  if(notes.length && !confirm('还有：' + notes.join('、') + '。确定现在交卷吗？')) return;
+  finishExam(false);
+}
+function finishExam(expired){
+  if(!state || state.status!=='active') return;
+  clearInterval(timerHandle);
+  state.status='submitted'; state.submittedAt=Date.now(); state.timeExpired=!!expired;
+  if(!Array.isArray(state.selfChecks)) state.selfChecks=Array(Q41_ITEMS.length).fill(false);
+  store.state=state; recordHistory();
+  showScreen('report'); renderReport();
+  if(expired) toast('时间到，已自动交卷');
+}
+
+// ---------- exam rendering ----------
+function currentIndex(){ return state ? Math.max(0, Math.min(20, state.current||0)) : 0; }
+function updateProgress(){
+  const done=answeredMCQ(); const pct=done/20*100;
+  const fill=$('#progressFill'); if(fill) fill.style.width=pct+'%';
+  const pt=$('#progressText'); if(pt) pt.textContent='已答 '+done+' / 20 道单选'+(q41Filled()?' · Q41 已写':' · Q41 待写');
+  const ps=$('#paletteSummary'); if(ps) ps.textContent=done+' / 20';
+}
+function renderPalette(){
+  const host=$('#paletteGrid'); if(!host) return;
+  let html='';
+  for(let i=0;i<20;i++){
+    const q=QUESTIONS[i];
+    const cls=['pal-btn'];
+    if(isAnswered(q)) cls.push('answered');
+    if(state.marks && state.marks[q.id]) cls.push('marked');
+    if(currentIndex()===i) cls.push('current');
+    html += `<button type="button" class="${cls.join(' ')}" data-go="${i}" aria-label="跳到第 ${q.id} 题">${q.id}</button>`;
+  }
+  const q41cls=['pal-btn','q41']; if(q41Filled()) q41cls.push('answered'); if(currentIndex()===20) q41cls.push('current');
+  html += `<button type="button" class="${q41cls.join(' ')}" data-go="20" aria-label="跳到 Q41">Q41 主观自评</button>`;
+  host.innerHTML=html;
+}
+$('#paletteGrid').addEventListener('click', e=>{
+  const b=e.target.closest('[data-go]'); if(!b) return; if(!state || state.status!=='active') return;
+  state.current=Number(b.getAttribute('data-go')); saveStore(); renderQuestion();
+});
+function renderQuestion(){
+  if(!state) return;
+  const idx=currentIndex(); const host=$('#questionPanel'); if(!host) return;
+  if(idx<20){
+    const q=QUESTIONS[idx]; const chosen=state.answers[q.id];
+    const marked=!!(state.marks && state.marks[q.id]);
+    host.innerHTML = `
+      <div class="q-top">
+        <div><div class="q-count">QUESTION ${pad2(q.id)} / 20 · 单选</div><div class="q-tags" style="justify-content:flex-start;margin-top:8px"><span class="tag">${esc(TOPICS[q.topic].label)}</span><span class="tag gray">1 分</span></div></div>
+        <button type="button" class="mark-btn ${marked?'on':''}" id="markBtn">${marked?'★ 已标记':'☆ 标记'}</button>
+      </div>
+      <p class="q-text">${esc(q.q)}</p>
+      <div class="options" role="radiogroup" aria-label="第 ${q.id} 题选项">
+        ${q.options.map((opt,i)=>`<button type="button" class="option ${chosen===i?'selected':''}" data-opt="${i}" role="radio" aria-checked="${chosen===i}"><span class="letter">${letter(i)}</span><span class="txt">${esc(opt)}</span></button>`).join('')}
+      </div>
+      <div class="q-hint">${chosen===undefined?'选择一个答案；答错会进入诊断报告。':(chosen===q.ans?'已选择 '+letter(chosen)+'。交卷后才显示对错。':'已选择 '+letter(chosen)+'。可在交卷前改选。')}</div>
+      <div class="q-nav"><button type="button" class="btn ghost small" id="prevBtn" ${idx===0?'disabled style="opacity:.35"':''}>← 上一题</button><div class="nav-right"><button type="button" class="btn primary small" id="nextBtn">${idx===19?'下一题：Q41 →':'下一题 →'}</button></div></div>`;
+  }else{
+    host.innerHTML = `
+      <div class="q-top">
+        <div><div class="q-count">Q41 · 主观题（10 分）</div><div class="q-tags" style="justify-content:flex-start;margin-top:8px"><span class="tag">肾脏葡萄糖处理</span><span class="tag gray">交卷后按 10 点自评</span></div></div>
+      </div>
+      <div class="q41-prompt"><b>Original prompt（本次模考 Q41）</b>
+A 45-year-old patient presents with polyuria and polydipsia. A fasting blood test reveals a plasma glucose concentration of 320 mg/dL. A subsequent glucose tolerance test confirms diabetes mellitus. Explain the renal handling of glucose in this patient.
+
+1. Define the terms Transport Maximum (Tm) and Renal Threshold of glucose with their values and units. (2+2 = 4 marks)
+2. With reference to the specific transporters involved (SGLT and GLUT) for glucose transport, explain the reabsorption process of glucose from lumen to blood in early proximal convoluted tubule. (4 marks)
+3. Explain why this patient's urine would test positive for glucose? (1 mark)
+4. In this patient, name the transporter that could be a suitable target for the treatment to pursue. (1 mark)</div>
+      <p class="q-text" style="font-size:1.02rem">用英文或中文写出完整答案；先列四问关键词，再展开成句。交卷后系统不会自动评主观题，会给你 10 个得分点逐项自评。</p>
+      <textarea class="answer-area" id="q41Input" placeholder="1. Tm 是……；肾阈值是……&#10;2. 早段 PCT 顶膜……基底侧……&#10;3. 该患者……&#10;4. 靶点……" spellcheck="false"></textarea>
+      <div class="answer-meta"><span id="q41Count">0 字</span><span>建议 8–12 分钟 · 自动保存</span></div>
+      <div class="q-nav"><button type="button" class="btn ghost small" id="prevBtn">← 上一题</button><div class="nav-right"><button type="button" class="btn primary small" id="submitBottom">提交并查看诊断报告 →</button></div></div>`;
+    const ta=$('#q41Input'); ta.value=state.q41||'';
+    const count=$('#q41Count'); const updateCount=()=>{ count.textContent=(ta.value.trim().length)+' 字'; };
+    updateCount();
+    ta.addEventListener('input', ()=>{ state.q41=ta.value; updateCount(); saveStore(); updateProgress(); flashSaved(); });
+    $('#prevBtn').addEventListener('click', ()=>{ state.current=19; saveStore(); renderQuestion(); });
+    $('#submitBottom').addEventListener('click', submitManual);
+  }
+  if(idx<20){
+    host.querySelectorAll('[data-opt]').forEach(btn=>btn.addEventListener('click', ()=>{
+      if(state.status!=='active') return;
+      state.answers[QUESTIONS[idx].id]=Number(btn.getAttribute('data-opt'));
+      saveStore(); flashSaved(); renderQuestion(); updateProgress();
+    }));
+    const markBtn=$('#markBtn'); if(markBtn) markBtn.addEventListener('click', ()=>{ const q=QUESTIONS[idx]; state.marks=state.marks||{}; if(state.marks[q.id]) delete state.marks[q.id]; else state.marks[q.id]=true; saveStore(); flashSaved(); renderQuestion(); });
+    const prev=$('#prevBtn'); if(prev) prev.addEventListener('click', ()=>{ if(idx>0){ state.current=idx-1; saveStore(); renderQuestion(); } });
+    const next=$('#nextBtn'); if(next) next.addEventListener('click', ()=>{ if(idx<20){ state.current=idx+1; saveStore(); renderQuestion(); } });
+  }
+  updateProgress(); renderPalette();
+}
+let savedFlash=null;
+function flashSaved(){
+  const el=$('#saveStatus'); if(!el) return;
+  el.textContent='已保存 '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  // keep it short and calm; no need to reset to automatic text
+}
+
+// ---------- report ----------
+function statusFor(p){ return p>=0.8?{label:'较稳',cls:'ok',bar:'bar-green'}:p>=0.6?{label:'边缘',cls:'warn',bar:'bar-amber'}:{label:'薄弱',cls:'bad',bar:'bar-red'}; }
+function buildAdvice(r){
+  const advice=[];
+  Object.keys(TOPICS).forEach(k=>{
+    const t=r.topics[k]; const p=t.got/t.total;
+    if(p<0.6) advice.push(`<b>${esc(TOPICS[k].label)} ${t.got}/${t.total}</b>：先回炉。${topicAdvice(k)}`);
+    else if(p<0.8) advice.push(`<b>${esc(TOPICS[k].label)} ${t.got}/${t.total}</b>：边缘，补 1–2 个易混点。${topicAdvice(k)}`);
+  });
+  if(r.self<6) advice.push('<b>Q41 自评 '+r.self+'/10</b>：低于 6 分，回到 D1 主攻的 50 分钟，把 Tm/肾阈值 → SGLT2/GLUT2 → 滤过负荷 → SGLT2 抑制剂串成一条线，再重写一次。');
+  if(!advice.length) advice.push('<b>四个维度都达到 80% 以上，Q41 自评也达到 6 分：</b>D1 基础较稳，可以进入 D2 的肾脏解剖与 GFR/RBF；但隔天仍要把 Q41 和 30 道原始错题各抽 5 分钟回炉。');
+  const goalText = r.obj>=16 && r.self>=8 ? 'D1 达标，可以进入 D2' : (r.obj>=12 ? 'D1 边缘，先补最弱维度再进 D2' : 'D1 需回炉，先完成今日主攻与二刷');
+  return {goal:goalText, html:advice.map(x=>'<li>'+x+'</li>').join('')};
+}
+function renderReport(){
+  if(!state || state.status!=='submitted') return;
+  const r=computeResult();
+  const pct=Math.round(r.obj/20*100);
+  $('#badgeScore').textContent = r.obj+' / 20';
+  $('#reportMeta').textContent = fmtDate(state.submittedAt||Date.now())+' · 用时 '+fmtDuration((state.submittedAt-state.startedAt)/1000)+' · 客观题正确率 '+pct+'%'+(state.timeExpired?' · 时间到自动交卷':'');
+  const adv=buildAdvice(r);
+  const topicRows=Object.keys(TOPICS).map(k=>{
+    const t=r.topics[k]; const p=t.got/t.total; const st=statusFor(p);
+    return `<div class="topic-bar-row"><div class="topic-name"><b>${esc(TOPICS[k].label)}</b><small>${esc(TOPICS[k].short)}</small></div><div class="bar-track"><div class="bar-fill ${st.bar}" style="width:${Math.round(p*100)}%"></div></div><div class="topic-score">${t.got}/${t.total} <span class="pill ${st.cls}">${st.label}</span></div></div>`;
+  }).join('');
+  let deltaHtml='';
+  const mine=store.history.findIndex(h=>h.attemptId===state.attemptId);
+  const prev = mine>0 ? store.history[mine-1] : (store.history.length>1 && mine<0 ? store.history[store.history.length-1] : null);
+  if(prev){ const d=r.obj-prev.objective; const ds=(d>0?'+':'')+d; deltaHtml=`<span class="pill ${d>=0?'ok':'warn'}">较上次客观分 ${d===0?'持平':ds}</span>`; }
+  const q41Text = state.q41 && state.q41.trim() ? esc(state.q41) : '<span class="empty">未作答。下次至少先把四问的关键词写出来，不要留空白。</span>';
+  const selfList = Q41_ITEMS.map((it,i)=>`<label class="self-item"><input type="checkbox" data-self="${i}" ${state.selfChecks&&state.selfChecks[i]?'checked':''}><span>${esc(it.text)}</span><span class="pts">+${it.mark}</span></label>`).join('');
+  $('#reportBody').innerHTML = `
+    <div class="score-cards">
+      <div class="score-card"><small>客观题</small><b>${r.obj}<em> / 20</em></b><div class="sub">自动评分 · 正确率 ${pct}%</div></div>
+      <div class="score-card"><small>Q41 主观自评</small><b id="selfScoreTop">${r.self}<em> / 10</em></b><div class="sub">按 10 个得分点勾选</div></div>
+      <div class="score-card"><small>综合（训练参考）</small><b id="combinedTop">${r.combined}<em> / 30</em></b><div class="sub">客观 + 主观自评</div></div>
+      <div class="score-card"><small>用时</small><b>${fmtClock((state.submittedAt-state.startedAt)/1000)}</b><div class="sub">上限 30:00 ${state.timeExpired?'· 已到点':''}</div></div>
+    </div>
+    <div class="report-grid">
+      <div class="panel">
+        <div class="section-head"><h2>四维诊断</h2><span>${deltaHtml}</span></div>
+        <div class="topic-bars">${topicRows}</div>
+        <div class="advice-box" style="margin-top:18px"><b>下一步：<span id="goalText">${esc(adv.goal)}</span></b><ul id="adviceList">${adv.html}</ul></div>
+      </div>
+      <div class="panel">
+        <div class="section-head"><h2>Q41 自评</h2><span>勾你实际写到的得分点</span></div>
+        <div class="self-wrap" style="grid-template-columns:1fr">
+          <div><div class="panel-label" style="margin-bottom:7px">你的作答</div><div class="answer-quote">${q41Text}</div></div>
+          <div><div class="self-score-line">自评得分 <b id="selfScoreBig">${r.self}</b> / 10 <span>（每项 1 分）</span></div><ul class="self-list" id="selfList">${selfList}</ul></div>
+        </div>
+        <details style="margin-top:12px"><summary>Q41 参考骨架（自评后展开）</summary><div class="details-body">
+          <ol class="model-list">
+            <li><b>Tm：</b>转运体饱和时，单位时间内能重吸收葡萄糖的最大速率；约 <b>375 mg/min</b>（数值以本校讲义为准）。<b>肾阈值：</b>尿中开始出现葡萄糖时的血浆葡萄糖浓度；实际约 <b>180–200 mg/dL</b>（约 10 mmol/L），理想计算值约 300 mg/dL。</li>
+            <li><b>早段 PCT：</b>顶膜 <b>SGLT2</b> 把钠和葡萄糖同向带入细胞（继发性主动转运）→ 基底侧 <b>GLUT2</b> 易化扩散出细胞入血；基底侧钠钾 ATP 酶维持钠梯度。晚段为 SGLT1/GLUT1 收尾；正常滤过葡萄糖约 100% 被重吸收，约 98% 在 PCT。</li>
+            <li><b>为什么尿糖：</b>320 mg/dL = 3.2 mg/mL；乘以 GFR 约 125 mL/min → 滤过负荷约 400 mg/min，超过 Tm 约 375 mg/min；SGLT2 饱和，未被重吸收的葡萄糖留在管腔 → 尿糖（并可致渗透性利尿）。</li>
+            <li><b>靶点：</b><b>SGLT2</b>；SGLT2 抑制剂阻断早段 PCT 顶膜 SGLT2，减少葡萄糖重吸收、增加尿糖、降低血糖。</li>
+          </ol>
+        </div></details>
+      </div>
+    </div>
+    <div class="panel report-section">
+      <div class="section-head"><h2>错题回炉与解析</h2><span id="reviewCount"></span></div>
+      <div class="review-tools">
+        <button type="button" class="filter-btn active" data-filter="wrong">只看错题 / 未答</button>
+        <button type="button" class="filter-btn" data-filter="all">全部 20 题解析</button>
+      </div>
+      <div id="reviewArea"></div>
+    </div>`;
+  currentFilter='wrong';
+  renderReview();
+  // self-check change events
+  $$('#selfList [data-self]').forEach(cb=>cb.addEventListener('change', ()=>{
+    const i=Number(cb.getAttribute('data-self')); if(!state.selfChecks) state.selfChecks=Array(Q41_ITEMS.length).fill(false);
+    state.selfChecks[i]=cb.checked; saveStore(); recordHistory();
+    const r2=computeResult();
+    const a=$('#selfScoreTop'); if(a) a.innerHTML=r2.self+'<em> / 10</em>';
+    const b=$('#combinedTop'); if(b) b.innerHTML=r2.combined+'<em> / 30</em>';
+    const c=$('#selfScoreBig'); if(c) c.textContent=r2.self;
+    const adv2=buildAdvice(r2);
+    const gt=$('#goalText'); if(gt) gt.textContent=adv2.goal;
+    const al=$('#adviceList'); if(al) al.innerHTML=adv2.html;
+    if(selfScore()===0) toast('Q41 还没勾选得分点；答了多少就按点自评多少。');
+  }));
+}
+let currentFilter='wrong';
+function topicAdvice(k){
+  return {
+    pct:'回到 L13/SGT，重画“早段顶膜 SGLT2 → 基底侧 GLUT2；晚段 SGLT1/GLUT1”，再标出钠钾 ATP 酶，闭卷默写 Q41(2)。',
+    tm:'重写 Q41(1)(3)：Tm=375 mg/min、肾阈值 180–200 mg/dL；用 320 mg/dL × 125 mL/min 算出约 400 mg/min，与 Tm 比较。',
+    saliva:'做 L2 唾液三腺与“腺泡 vs 导管”对比表；背黏蛋白、导管离子、味觉依赖溶解。',
+    esophagus:'画食管上/中/下三段肌层；背贲门失弛缓（蠕动受损 + LES 不能松弛）与测压、钡餐、内镜。'
+  }[k] || '';
+}
+function renderReview(){
+  const area=$('#reviewArea'); if(!area) return;
+  const all = currentFilter==='all';
+  const wrongCount = QUESTIONS.filter(q=>state.answers[q.id]!==q.ans).length;
+  const rc=$('#reviewCount'); if(rc) rc.textContent = '错/未答 '+wrongCount+' 题 · 共 20 题';
+  const list = all ? QUESTIONS : QUESTIONS.filter(q=>state.answers[q.id]!==q.ans);
+  if(!list.length){ area.innerHTML='<div class="advice-box">20 道单选全对。不要停：回到 Q41 自评，确认四种转运体和两个数值都能闭卷写出，再进入 D2。</div>'; return; }
+  area.innerHTML = list.map(q=>{
+    const pick=state.answers[q.id]; const ok=pick===q.ans;
+    const opts=q.options.map((o,i)=>{
+      const cls = i===q.ans ? 'correct' : (i===pick ? 'wrong' : '');
+      const suffix = i===q.ans ? '　✓ 正确答案' : (i===pick && !ok ? '　✗ 你的选择' : '');
+      return `<div class="review-opt ${cls}"><span class="ol">${letter(i)}</span><span>${esc(o)}${suffix}</span></div>`;
+    }).join('');
+    const head = ok ? `Q${q.id} · 正确` : (pick===undefined ? `Q${q.id} · 未作答 → 正确答案 ${letter(q.ans)}` : `Q${q.id} · 你选 ${letter(pick)} → 正确答案 ${letter(q.ans)}`);
+    return `<details class="review-item ${ok?'good':''}" ${ok?'':'open'}><summary>${esc(head)}　<span class="pill ${ok?'ok':'bad'}">${esc(TOPICS[q.topic].label)}</span></summary><div class="details-body"><p class="review-q">${esc(q.q)}</p>${opts}<div class="review-exp"><b>解析：</b>${esc(q.exp)}</div><div class="review-src">出处：${esc(q.src)}</div></div></details>`;
+  }).join('');
+  $$('.filter-btn').forEach(b=>b.classList.toggle('active', b.getAttribute('data-filter')===currentFilter));
+}
+$('#reportBody').addEventListener('click', e=>{
+  const b=e.target.closest('[data-filter]'); if(!b) return;
+  currentFilter=b.getAttribute('data-filter'); renderReview();
+});
+
+// ---------- static buttons ----------
+$('#submitTop').addEventListener('click', submitManual);
+$('#restartBtn').addEventListener('click', ()=>{
+  if(state && state.status==='active' && !confirm('重新开始会清空这一轮作答（历史成绩不受影响）。继续？')) return;
+  newAttempt(true);
+});
+$('#retakeBtn').addEventListener('click', ()=>{ newAttempt(); });
+$('#homeBtn').addEventListener('click', goHome);
+$('#printBtn').addEventListener('click', ()=>window.print());
+
+// ---------- boot ----------
+function boot(){
+  if(state && state.status==='active'){
+    if(state.deadline && Date.now() >= state.deadline){ finishExam(true); return; }
+    showScreen('exam'); renderQuestion(); startTimer();
+  }else if(state && state.status==='submitted'){
+    showScreen('report'); renderReport();
+  }else{
+    showScreen('start'); renderStart();
+  }
+}
+window.addEventListener('beforeunload', ()=>{ if(state && state.status==='active') saveStore(); });
+// expose read-only data for transparent inspection/testing
+window.DRS_D1 = {questions: QUESTIONS, topics: TOPICS, selfItems: Q41_ITEMS, examSeconds: EXAM_SECONDS};
+boot();
+})();
+</script>
+</body>
+</html>

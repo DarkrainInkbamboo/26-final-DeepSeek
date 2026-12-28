@@ -1,10 +1,21 @@
-# 物理化学 II · 期末模拟考 B / C
+# 期末冲刺练习站 · 物理化学 II B/C + DRS D1 诊断站
 
 手机、平板、电脑均可访问的离线式练习站（纯静态文件）。
 
 **站点地址：** <https://darkraininkbamboo.github.io/26-final-DeepSeek/>
 
 ## 内容
+
+### DRS D1 互动诊断站
+
+- **地址**：<https://darkraininkbamboo.github.io/26-final-DeepSeek/drs-d1/index.html>
+- 肾脏葡萄糖处理 × 口腔/唾液/食管：20 道单选（自动评分）+ Q41 主观题（10 点自评），30 分钟倒计时。
+- 自动保存、答题卡、错题解析、四维诊断、历史对比；单文件内联 CSS/JS，无外链、无后端。
+- 依据 2026-12-28 Mock DRS Assessment 的薄弱点重制；题库与解析核对自 DRS 笔记 L2/L7/L9/L13/SGT/SGT1。
+- 本地主副本：`D:\DSH测试工作区\02_考试与试卷\期末复习\消化与肾脏科学\D1诊断站_20261228\`（本仓库只存发布页）。
+- 答案只保存在当前浏览器本地（`drs.d1.v1`）。静态源码含答案与解析；交卷前界面不显示，请独立完成后查看。
+
+### 物理化学 II · Mock B / C
 
 - **Mock B**：<https://darkraininkbamboo.github.io/26-final-DeepSeek/mock-b/index.html>
 - **Mock C**：<https://darkraininkbamboo.github.io/26-final-DeepSeek/mock-c/index.html>
@@ -25,7 +36,7 @@
 
 ## 到期自动销毁
 
-本仓库 **仅用于这份公开练习站**，不存放私人主副本。到期时间：**2027-01-16 00:00（Asia/Shanghai）**。
+本仓库仅用于这些公开练习站，不存放私人主副本。到期时间：**2027-01-16 00:00（Asia/Shanghai）**；物理化学 II Mock B/C 与 DRS D1 诊断站一同到期。该到期规则已由用户在 2026-12-28 明确确认适用于 DRS D1 站点。
 
 到期保护有三层：
 
