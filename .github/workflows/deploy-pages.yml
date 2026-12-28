@@ -1,5 +1,7 @@
 name: Deploy exam site to GitHub Pages
 
+# Publishing source is set to GitHub Actions in repository Settings -> Pages.
+
 on:
   push:
     branches: [main]
